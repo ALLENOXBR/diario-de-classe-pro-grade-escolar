@@ -2,14 +2,12 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Diário de Classe Pro - Versão Final</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Diário de Classe Pro</title>
 
-    <!-- Favicon e Ícone Mobile -->
-    <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2306b6d4'/%3E%3Cpath fill='none' stroke='%23FFF' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' d='M25 52 l18 18 l32 -36'/%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2306b6d4'/%3E%3Cpath fill='none' stroke='%23FFF' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' d='M25 52 l18 18 l32 -36'/%3E%3C/svg%3E">
+    <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2306b6d4'/%3E%3Cpath fill='none' stroke='%23FFF' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' d='M25 52 l18 18 l32 -36'/%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2306b6d4'/%3E%3Cpath fill='none' stroke='%23FFF' stroke-width='10' stroke-linecap='round' stroke-linejoin='round' d='M25 52 l18 18 l32 -36'/%3E%3C/svg%3E">
 
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -17,24 +15,24 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
                     },
                     colors: {
                         brand: {
-                            50: '#ecfeff',
-                            100: '#cffafe',
-                            500: '#06b6d4',
-                            600: '#0891b2',
-                            700: '#0e7490',
+                            50: '#ecfeff', 100: '#cffafe', 200: '#a5f3fc',
+                            300: '#67e8f9', 400: '#22d3ee', 500: '#06b6d4',
+                            600: '#0891b2', 700: '#0e7490', 800: '#155e75', 900: '#164e63',
                         },
                         accent: {
-                            400: '#fbbf24',
-                            500: '#f59e0b',
-                            600: '#d97706',
+                            50: '#fffbeb', 100: '#fef3c7', 200: '#fde68a',
+                            300: '#fcd34d', 400: '#fbbf24', 500: '#f59e0b',
+                            600: '#d97706', 700: '#b45309',
                         }
                     },
                     animation: {
                         shake: 'shake 0.4s cubic-bezier(.36,.07,.19,.97) both',
+                        'fade-up': 'fadeUp 0.3s ease-out both',
                     },
                     keyframes: {
                         shake: {
@@ -42,6 +40,10 @@
                             '20%, 80%': { transform: 'translate3d(2px, 0, 0)' },
                             '30%, 50%, 70%': { transform: 'translate3d(-4px, 0, 0)' },
                             '40%, 60%': { transform: 'translate3d(4px, 0, 0)' },
+                        },
+                        fadeUp: {
+                            '0%': { opacity: '0', transform: 'translateY(8px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
                         }
                     }
                 }
@@ -49,315 +51,466 @@
         }
     </script>
 
-    <!-- Bibliotecas Externas: Chart.js e html2pdf.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
-    <!-- Fonte Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            scroll-behavior: smooth;
+    <style type="text/tailwindcss">
+        @layer base {
+            body { @apply font-sans antialiased text-slate-800 dark:text-slate-100; }
+            * { -webkit-tap-highlight-color: transparent; }
+            ::-webkit-scrollbar { width: 8px; height: 8px; }
+            ::-webkit-scrollbar-track { background: transparent; }
+            ::-webkit-scrollbar-thumb { @apply bg-slate-300 dark:bg-slate-700 rounded-full; }
+            ::-webkit-scrollbar-thumb:hover { @apply bg-slate-400 dark:bg-slate-600; }
         }
-        /* Barra de rolagem customizada */
-        ::-webkit-scrollbar { width: 8px; height: 8px; }
-        ::-webkit-scrollbar-track { background: #f1f5f9; }
-        .dark ::-webkit-scrollbar-track { background: #0f172a; }
-        ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 4px; }
-        .dark ::-webkit-scrollbar-thumb { background: #475569; }
-        ::-webkit-scrollbar-thumb:hover { background: #64748b; }
 
-        /* Transições de Modais e Toasts */
+        @layer components {
+            .card {
+                @apply bg-white dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 rounded-2xl;
+                box-shadow: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 8px 24px -10px rgb(15 23 42 / 0.10);
+            }
+            .dark .card {
+                box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.35), 0 8px 28px -10px rgb(0 0 0 / 0.55);
+            }
+            .card-inner {
+                @apply bg-slate-50/70 dark:bg-slate-800/50 border border-slate-200/60 dark:border-slate-700/60 rounded-xl;
+            }
+            /* Ajustado: menor padding no mobile para caber mais ícones */
+            .icon-btn {
+                @apply p-1.5 sm:p-2 rounded-xl text-slate-500 dark:text-slate-400
+                       hover:bg-slate-100 dark:hover:bg-slate-800
+                       hover:text-brand-600 dark:hover:text-brand-400
+                       transition-all duration-150 active:scale-90;
+            }
+            .btn {
+                @apply inline-flex items-center justify-center gap-1.5 font-semibold rounded-xl
+                       transition-all duration-150 active:scale-95 disabled:opacity-50
+                       whitespace-nowrap select-none;
+            }
+            /* Ajustado: mobile mais compacto horizontalmente */
+            .btn-sm { @apply py-2 px-2.5 text-xs sm:px-3 sm:text-sm; }
+            .btn-md { @apply py-2.5 px-4 text-sm; }
+            .btn-primary {
+                @apply bg-brand-500 hover:bg-brand-600 text-white;
+                box-shadow: 0 4px 12px -2px rgb(6 182 212 / 0.35);
+            }
+            .btn-secondary {
+                @apply bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700
+                       text-slate-700 dark:text-slate-200;
+            }
+            .btn-danger {
+                @apply bg-rose-500 hover:bg-rose-600 text-white;
+                box-shadow: 0 4px 12px -2px rgb(244 63 94 / 0.35);
+            }
+            .btn-emerald {
+                @apply bg-emerald-500 hover:bg-emerald-600 text-white;
+                box-shadow: 0 4px 12px -2px rgb(16 185 129 / 0.35);
+            }
+            .input {
+                @apply w-full py-2.5 px-3.5 text-sm rounded-xl
+                       border border-slate-200 dark:border-slate-700
+                       bg-slate-50 dark:bg-slate-800/60
+                       placeholder:text-slate-400 dark:placeholder:text-slate-500
+                       focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500
+                       transition-all duration-150;
+            }
+            .status-btn {
+                @apply rounded-lg font-bold transition-all duration-150 select-none;
+            }
+            .status-btn:not(.active) {
+                @apply bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400
+                       hover:bg-slate-200 dark:hover:bg-slate-700;
+            }
+            .status-btn-P.active {
+                @apply bg-emerald-500 text-white;
+                box-shadow: 0 4px 10px -2px rgb(16 185 129 / 0.45);
+            }
+            .status-btn-F.active {
+                @apply bg-rose-500 text-white;
+                box-shadow: 0 4px 10px -2px rgb(244 63 94 / 0.45);
+            }
+            .status-btn-J.active {
+                @apply bg-amber-500 text-white;
+                box-shadow: 0 4px 10px -2px rgb(245 158 11 / 0.45);
+            }
+            .chip {
+                @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold;
+            }
+        }
+
+        /* Modais */
         .modal-backdrop {
-            opacity: 0;
-            visibility: hidden;
+            opacity: 0; visibility: hidden;
             transition: opacity 0.25s ease, visibility 0.25s ease;
+            backdrop-filter: blur(0px);
         }
         .modal-backdrop.active {
-            opacity: 1;
-            visibility: visible;
+            opacity: 1; visibility: visible;
+            backdrop-filter: blur(8px);
         }
         .modal-content {
-            transform: scale(0.95) translateY(8px);
-            transition: transform 0.25s ease;
+            transform: scale(0.95) translateY(10px);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
         .modal-backdrop.active .modal-content {
             transform: scale(1) translateY(0);
         }
+
+        /* Toasts */
         .toast {
-            opacity: 0;
-            transform: translateY(16px);
-            visibility: hidden;
-            transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease;
+            opacity: 0; transform: translateY(16px) scale(0.96); visibility: hidden;
+            transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.25s ease;
         }
         .toast.show {
-            opacity: 1;
-            transform: translateY(0);
-            visibility: visible;
+            opacity: 1; transform: translateY(0) scale(1); visibility: visible;
         }
 
-        /* Campos editáveis inline */
+        /* Contenteditable */
+        [contenteditable] {
+            @apply outline-none rounded-md px-1 -mx-1 transition-all duration-150;
+        }
         [contenteditable]:focus {
-            outline: none;
-            box-shadow: 0 0 0 2px #f59e0b;
-            background-color: rgba(254, 243, 199, 0.5);
-            border-radius: 6px;
-        }
-        .dark [contenteditable]:focus {
-            background-color: rgba(71, 85, 105, 0.6);
+            @apply bg-amber-50 dark:bg-amber-500/10 ring-2 ring-amber-400/60;
         }
 
-        /* Botões de status ativos */
-        .status-btn-P.active { background-color: #16a34a; color: #ffffff; transform: scale(1.06); }
-        .status-btn-F.active { background-color: #dc2626; color: #ffffff; transform: scale(1.06); }
-        .status-btn-J.active { background-color: #d97706; color: #ffffff; transform: scale(1.06); }
-        
-        .sortable-header { cursor: pointer; user-select: none; }
+        /* Grade: campos editáveis */
+        .sch-input {
+            @apply w-full bg-transparent text-center outline-none rounded-md px-1 py-0.5 transition-all duration-150;
+        }
+        .sch-input:not([readonly]) {
+            @apply bg-white dark:bg-slate-800 ring-2 ring-brand-400/60;
+        }
+
+        /* Grade: destaque do horário atual */
+        tr.sch-active > td { @apply bg-brand-50/80 dark:bg-brand-500/10; }
+        div.sch-active { @apply ring-2 ring-brand-500/40 bg-brand-50/50 dark:bg-brand-500/10; }
+
+        /* Tabela de presença */
         #diary-table td, #diary-table th { min-width: 38px; text-align: center; }
-        .diary-cell { cursor: pointer; transition: filter 0.15s; }
-        .diary-cell:hover { filter: brightness(0.92); }
+        .diary-cell { cursor: pointer; transition: filter 0.15s, transform 0.15s; }
+        .diary-cell:hover { filter: brightness(0.92); transform: scale(1.05); }
+
+        .sortable-header { cursor: pointer; user-select: none; }
+        .sortable-header:hover { @apply text-brand-600 dark:text-brand-400; }
+
+        /* Barra de rolagem fina para navegação horizontal */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Safe area */
+        @supports (padding: max(0px)) {
+            body { padding-bottom: max(0px, env(safe-area-inset-bottom)); }
+        }
     </style>
 </head>
-<body class="bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-100 transition-colors duration-300 min-h-screen">
+<body class="bg-slate-50 dark:bg-slate-950 min-h-screen transition-colors duration-300">
+
+    <!-- Background ambientes -->
+    <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
+        <div class="absolute -top-48 -right-48 w-[520px] h-[520px] bg-brand-400/20 dark:bg-brand-500/10 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -left-48 w-[520px] h-[520px] bg-accent-400/15 dark:bg-accent-500/8 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-40 right-1/4 w-[420px] h-[420px] bg-purple-400/10 dark:bg-purple-500/5 rounded-full blur-3xl"></div>
+    </div>
 
     <!-- ==================== TELA DE LOGIN ==================== -->
-    <div id="login-screen" class="fixed inset-0 bg-slate-100 dark:bg-slate-900 flex items-center justify-center p-4 z-50">
-        <div class="w-full max-w-sm bg-white dark:bg-slate-800 shadow-2xl rounded-2xl p-8 border border-slate-200 dark:border-slate-700">
-            <div class="flex flex-col items-center mb-6">
-                <div class="w-14 h-14 rounded-2xl bg-brand-500 text-white flex items-center justify-center shadow-lg mb-3">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                    </svg>
+    <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950">
+        <div class="absolute inset-0 overflow-hidden">
+            <div class="absolute -top-1/4 -right-1/4 w-[560px] h-[560px] bg-brand-500/25 rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-1/4 -left-1/4 w-[560px] h-[560px] bg-accent-500/15 rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="relative w-full max-w-sm">
+            <div class="bg-slate-900/80 backdrop-blur-xl border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-black/50">
+                <div class="flex flex-col items-center mb-6 sm:mb-7">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-brand-400 to-brand-600 text-white flex items-center justify-center shadow-xl shadow-brand-500/40 mb-3 sm:mb-4">
+                        <svg class="w-8 h-8 sm:w-9 sm:h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h2 class="font-display text-xl sm:text-2xl font-extrabold text-white tracking-tight">Diário de Classe Pro</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1.5 text-center">Insira sua senha para acessar as turmas.</p>
                 </div>
-                <h2 class="text-2xl font-bold text-slate-800 dark:text-white">Diário de Classe Pro</h2>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 text-center">Insira sua senha para acessar as turmas.</p>
+
+                <form id="login-form" class="space-y-4">
+                    <div>
+                        <input type="password" id="login-password" placeholder="Senha de acesso (padrão: 1234)"
+                               class="w-full py-3 px-4 rounded-xl bg-slate-800/70 border border-slate-700 text-white placeholder:text-slate-500
+                                      focus:outline-none focus:ring-2 focus:ring-brand-500/50 focus:border-brand-500 transition">
+                    </div>
+                    <button type="submit" class="btn btn-primary w-full py-3 text-sm">
+                        Entrar
+                    </button>
+                    <p id="login-error" class="text-rose-400 text-sm text-center h-5 font-medium"></p>
+                </form>
             </div>
-            <form id="login-form" class="space-y-4">
-                <div>
-                    <input type="password" id="login-password" placeholder="Senha de acesso (padrão: 1234)" class="w-full py-3 px-4 border border-slate-300 dark:border-slate-600 rounded-xl bg-slate-50 dark:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500 transition">
-                </div>
-                <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-white font-semibold py-3 px-4 rounded-xl shadow-md transition-all">
-                    Entrar
-                </button>
-                <p id="login-error" class="text-red-500 text-sm text-center h-5 font-medium"></p>
-            </form>
+            <p class="text-center text-xs text-slate-600 mt-4">Dados salvos localmente no seu navegador</p>
         </div>
     </div>
 
     <!-- ==================== APLICAÇÃO PRINCIPAL ==================== -->
-    <main id="app-main" class="container mx-auto px-3 py-4 sm:p-6 md:p-8 max-w-6xl hidden">
+    <main id="app-main" class="hidden max-w-6xl mx-auto px-3 sm:px-6 py-3 sm:py-6">
 
         <!-- Cabeçalho -->
-        <header class="bg-white dark:bg-slate-800 shadow-lg rounded-2xl p-5 sm:p-6 mb-6 border border-slate-200/70 dark:border-slate-700">
-            <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-                <!-- Informações da Turma -->
-                <div class="min-w-0 flex-1">
-                    <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-                        <h1 class="text-xl sm:text-2xl md:text-3xl font-extrabold text-slate-800 dark:text-white flex items-center gap-2">
-                            <span id="class-title-header" contenteditable="true" title="Clique para editar o nome da turma" class="px-1 -ml-1 rounded-lg cursor-text">2° Ano</span>
-                        </h1>
-                        <select id="class-selector" class="text-sm font-medium bg-slate-100 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 rounded-lg py-1.5 px-3 focus:outline-none focus:ring-2 focus:ring-brand-500" title="Trocar de Turma"></select>
-                        <span id="saving-indicator" class="text-xs font-medium text-brand-600 dark:text-brand-400 opacity-0 transition-opacity">Salvo</span>
+        <header class="card mb-3 sm:mb-5 md:sticky md:top-4 md:z-40">
+            <div class="p-3 sm:p-5">
+
+                <!-- Linha 1: marca, título, turma, ações -->
+                <div class="flex items-start justify-between gap-2 sm:gap-3">
+                    <div class="min-w-0 flex-1">
+                        <div class="flex items-center gap-2 sm:gap-2.5">
+                            <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-brand-400 to-brand-600 text-white flex items-center justify-center shadow-lg shadow-brand-500/30 shrink-0">
+                                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                                    <h1 id="class-title-header" contenteditable="true"
+                                        title="Clique para editar o nome da turma"
+                                        class="font-display text-base sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white truncate max-w-[140px] sm:max-w-none">
+                                        2° Ano
+                                    </h1>
+                                    <select id="class-selector" title="Trocar de Turma"
+                                            class="text-[11px] sm:text-sm font-semibold bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg py-0.5 sm:py-1 px-1.5 sm:px-2 focus:outline-none focus:ring-2 focus:ring-brand-500/40 max-w-[100px] sm:max-w-none"></select>
+                                    <span id="saving-indicator"
+                                          class="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-600 dark:text-emerald-400 opacity-0 transition-opacity">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                                        Salvo
+                                    </span>
+                                </div>
+                                <!-- Metadados -->
+                                <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-1.5 text-[11px] sm:text-sm text-slate-500 dark:text-slate-400">
+                                    <span class="inline-flex items-center gap-1">
+                                        Sala
+                                        <span id="classRoom" contenteditable="true" class="font-bold text-slate-700 dark:text-slate-200 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">6</span>
+                                    </span>
+                                    <span class="text-slate-300 dark:text-slate-700">·</span>
+                                    <span class="inline-flex items-center gap-1">
+                                        Turno
+                                        <span id="classShift" contenteditable="true" class="font-bold text-slate-700 dark:text-slate-200 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">Noite</span>
+                                    </span>
+                                    <span class="text-slate-300 dark:text-slate-700 hidden sm:inline">·</span>
+                                    <span class="inline-flex items-center gap-1">
+                                        <span id="classBimester" contenteditable="true" class="font-bold text-slate-700 dark:text-slate-200 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800">1º Bimestre</span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Metadados editáveis: Sala, Turno, Bimestre -->
-                    <div class="text-slate-500 dark:text-slate-400 mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-                        <span class="flex items-center gap-1">Sala: <span id="classRoom" contenteditable="true" class="font-semibold text-slate-700 dark:text-slate-200 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700/60">6</span></span>
-                        <span class="flex items-center gap-1">Turno: <span id="classShift" contenteditable="true" class="font-semibold text-slate-700 dark:text-slate-200 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700/60">Noite</span></span>
-                        <span class="flex items-center gap-1">Período: <span id="classBimester" contenteditable="true" class="font-semibold text-slate-700 dark:text-slate-200 px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700/60">1º Bimestre</span></span>
+                    <!-- Ações do cabeçalho -->
+                    <div class="flex items-center gap-0.5 sm:gap-1 shrink-0">
+                        <button id="diary-btn" class="icon-btn" title="Diário de Classe Mensal">
+                            <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+                        </button>
+                        <button id="charts-btn" class="icon-btn" title="Gráficos e Estatísticas">
+                            <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                        </button>
+                        <button id="reports-btn" class="icon-btn" title="Relatório de Assiduidade">
+                            <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
+                        </button>
+                        <button id="settings-btn" class="icon-btn" title="Definições e Backup">
+                            <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                        </button>
+                        <div class="w-px h-5 bg-slate-200 dark:bg-slate-700 mx-0.5 sm:mx-1"></div>
+                        <button id="theme-toggle" class="icon-btn" title="Alternar tema"></button>
+                        <button id="logout-btn" class="icon-btn hover:!bg-rose-50 hover:!text-rose-600 dark:hover:!bg-rose-500/10 dark:hover:!text-rose-400" title="Sair / Bloquear">
+                            <svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        </button>
                     </div>
                 </div>
 
-                <!-- Abas de Navegação Unificadas -->
-                <div class="flex items-center bg-slate-100 dark:bg-slate-700/60 p-1 rounded-xl shrink-0">
-                    <button id="tab-attendance" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 shadow-sm transition-all">
-                        Lista de Presença
-                    </button>
-                    <button id="tab-schedule" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-all">
-                        Grade Escolar
-                    </button>
-                </div>
+                <!-- Linha 2: abas + data + relógio -->
+                <div class="mt-3 pt-3 sm:mt-4 sm:pt-4 border-t border-slate-200/80 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
 
-                <!-- Botões de Navegação Superior -->
-                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                    <button id="diary-btn" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-slate-700 transition" title="Diário de Classe Mensal">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
-                    </button>
-                    <button id="charts-btn" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-slate-700 transition" title="Gráficos e Estatísticas">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
-                    </button>
-                    <button id="reports-btn" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-slate-700 transition" title="Relatório de Assiduidade">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
-                    </button>
-                    <button id="settings-btn" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-brand-50 hover:text-brand-600 dark:hover:bg-slate-700 transition" title="Definições e Backup">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                    </button>
-                    <button id="theme-toggle" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Alternar tema"></button>
-                    <button id="logout-btn" class="p-2.5 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-red-100 hover:text-red-600 dark:hover:bg-red-900/40 transition" title="Sair / Bloquear">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-                    </button>
-                </div>
-            </div>
+                    <!-- Segmented control de abas -->
+                    <div class="inline-flex items-center bg-slate-100 dark:bg-slate-800/70 p-1 rounded-xl self-start sm:self-auto">
+                        <button id="tab-attendance"
+                                class="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm transition-all">
+                            Lista de Presença
+                        </button>
+                        <button id="tab-schedule"
+                                class="px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-all">
+                            Grade Escolar
+                        </button>
+                    </div>
 
-            <!-- Barra de Data e Relógio -->
-            <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                <div class="flex items-center gap-2.5">
-                    <svg class="text-brand-500 w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                    <input type="date" id="attendanceDate" class="py-2 px-3 text-sm font-medium border border-slate-300 dark:border-slate-600 rounded-xl bg-slate-50 dark:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <!-- Data e relógio -->
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <div class="relative">
+                            <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            <input type="date" id="attendanceDate"
+                                   class="pl-8 pr-2.5 py-1.5 sm:pl-9 sm:pr-3 sm:py-2 text-[11px] sm:text-sm font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 focus:outline-none focus:ring-2 focus:ring-brand-500/40">
+                        </div>
+                        <div id="currentTime"
+                             class="text-[11px] sm:text-sm font-bold bg-brand-50 dark:bg-brand-500/15 text-brand-700 dark:text-brand-300 py-1.5 px-2.5 sm:py-2 sm:px-3 rounded-xl font-mono tabular-nums"></div>
+                    </div>
                 </div>
-                <div id="currentTime" class="text-sm font-semibold bg-brand-50 dark:bg-brand-600/20 text-brand-700 dark:text-brand-100 py-2 px-4 rounded-xl"></div>
             </div>
         </header>
 
         <!-- ==================== VISÃO: LISTA DE PRESENÇA ==================== -->
-        <div id="view-attendance">
-        <!-- Painéis de Gerenciamento e Ações -->
-        <div class="grid md:grid-cols-2 gap-6 mb-6">
-            <!-- Gerenciar Alunos -->
-            <section class="bg-white dark:bg-slate-800 shadow-lg rounded-2xl p-5 sm:p-6 border border-slate-200/70 dark:border-slate-700">
-                <h2 class="text-lg font-bold mb-4 text-slate-800 dark:text-white">Gerenciar Alunos e Turmas</h2>
-                <div class="flex flex-col gap-3">
-                    <div class="flex flex-col sm:flex-row gap-2.5">
-                        <input type="text" id="studentName" placeholder="Nome do novo aluno..." class="flex-grow py-2.5 px-3.5 text-sm border border-slate-300 dark:border-slate-600 rounded-xl bg-slate-50 dark:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        <button id="addStudentBtn" class="bg-brand-500 hover:bg-brand-600 text-white font-semibold py-2.5 px-5 rounded-xl transition flex items-center justify-center gap-2 text-sm whitespace-nowrap">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                            Adicionar
-                        </button>
+        <div id="view-attendance" class="space-y-3 sm:space-y-5">
+
+            <!-- Painéis de gerenciamento -->
+            <div class="grid md:grid-cols-2 gap-3 sm:gap-5">
+
+                <!-- Gerenciar Alunos -->
+                <section class="card p-3.5 sm:p-5">
+                    <div class="flex items-center gap-2 mb-3 sm:mb-4">
+                        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-brand-50 dark:bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0">
+                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </div>
+                        <h2 class="font-display text-[15px] sm:text-base font-extrabold text-slate-900 dark:text-white">Alunos e Turmas</h2>
                     </div>
-                    <div class="flex flex-wrap gap-2 pt-1">
-                        <button id="manage-classes-btn" class="bg-purple-600 hover:bg-purple-700 text-white font-medium py-2 px-3.5 rounded-xl transition flex items-center gap-1.5 text-xs sm:text-sm">
-                            Gerir Turmas
-                        </button>
-                        <button id="pasteListBtn" class="bg-teal-600 hover:bg-teal-700 text-white font-medium py-2 px-3.5 rounded-xl transition flex items-center gap-1.5 text-xs sm:text-sm">
-                            Colar Lista
-                        </button>
-                        <button id="importCsvBtn" class="bg-slate-600 hover:bg-slate-700 text-white font-medium py-2 px-3.5 rounded-xl transition flex items-center gap-1.5 text-xs sm:text-sm">
-                            <input type="file" id="csvFileInput" class="hidden" accept=".csv">
-                            Importar CSV
-                        </button>
-                        <button id="deleteAllStudentsBtn" class="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-3.5 rounded-xl transition flex items-center gap-1.5 text-xs sm:text-sm">
-                            Apagar Todos
-                        </button>
+
+                    <div class="flex flex-col gap-2.5 sm:gap-3">
+                        <div class="flex gap-2">
+                            <input type="text" id="studentName" placeholder="Nome do novo aluno..."
+                                   class="input flex-1 min-w-0 py-2 px-3 text-sm sm:py-2.5 sm:px-3.5">
+                            <button id="addStudentBtn" class="btn btn-primary btn-md shrink-0">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                                <span class="hidden sm:inline">Adicionar</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+                            <button id="manage-classes-btn" class="btn btn-sm bg-purple-500 hover:bg-purple-600 text-white shadow-md shadow-purple-500/25">
+                                Gerir Turmas
+                            </button>
+                            <button id="pasteListBtn" class="btn btn-sm bg-teal-500 hover:bg-teal-600 text-white shadow-md shadow-teal-500/25">
+                                Colar Lista
+                            </button>
+                            <button id="importCsvBtn" class="btn btn-sm bg-slate-600 hover:bg-slate-700 text-white shadow-md shadow-slate-500/25">
+                                <input type="file" id="csvFileInput" class="hidden" accept=".csv">
+                                Importar CSV
+                            </button>
+                            <button id="deleteAllStudentsBtn" class="btn btn-sm bg-rose-500 hover:bg-rose-600 text-white shadow-md shadow-rose-500/25">
+                                Apagar Todos
+                            </button>
+                        </div>
                     </div>
+                </section>
+
+                <!-- Ações em Massa -->
+                <section class="card p-3.5 sm:p-5">
+                    <div class="flex items-center gap-2 mb-3 sm:mb-4">
+                        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-accent-50 dark:bg-accent-500/15 text-accent-600 dark:text-accent-400 flex items-center justify-center shrink-0">
+                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                        </div>
+                        <h2 class="font-display text-[15px] sm:text-base font-extrabold text-slate-900 dark:text-white">Ações em Massa</h2>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
+                        <button id="markAllPresentBtn" class="btn btn-sm btn-emerald">Marcar Todos (P)</button>
+                        <button id="markAbsenteesBtn" class="btn btn-sm bg-orange-500 hover:bg-orange-600 text-white shadow-md shadow-orange-500/25">Ausentes (F)</button>
+                        <button id="clearAllBtn" class="btn btn-sm bg-accent-500 hover:bg-accent-600 text-white shadow-md shadow-accent-500/25">Limpar Dia</button>
+                        <button id="exportPdfBtn" class="btn btn-sm bg-green-600 hover:bg-green-700 text-white shadow-md shadow-green-500/25">Baixar PDF</button>
+                        <button id="exportCsvBtn" class="btn btn-sm bg-slate-600 hover:bg-slate-700 text-white shadow-md shadow-slate-500/25">Exportar CSV</button>
+                        <button id="shareBtn" class="btn btn-sm bg-indigo-500 hover:bg-indigo-600 text-white shadow-md shadow-indigo-500/25">Compartilhar</button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Card da Lista -->
+            <section id="attendance-card-section" class="card overflow-hidden">
+
+                <!-- Cabeçalho da lista -->
+                <div class="p-3.5 sm:p-5 border-b border-slate-200/80 dark:border-slate-800">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+                        <div>
+                            <h2 class="font-display text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Lista da Turma</h2>
+                            <p id="list-date-display" class="text-[11px] sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5"></p>
+                        </div>
+                        <div class="relative w-full sm:w-64">
+                            <input type="text" id="searchStudent" placeholder="Buscar aluno..."
+                                   class="input pl-8 sm:pl-9 pr-3 py-1.5 sm:py-2 text-sm">
+                            <svg class="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 sm:w-4 sm:h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        </div>
+                    </div>
+                    <div id="attendance-summary" class="mt-3 sm:mt-4 flex flex-wrap gap-1.5 sm:gap-2"></div>
+                </div>
+
+                <!-- Tabela Desktop -->
+                <div class="hidden md:block overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-50/80 dark:bg-slate-800/50 border-b border-slate-200/80 dark:border-slate-800">
+                            <tr>
+                                <th class="p-4 text-[11px] font-black uppercase tracking-wider text-slate-400 w-16">#</th>
+                                <th id="sort-by-name" class="sortable-header p-4 text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400">Nome do Aluno <span></span></th>
+                                <th id="sort-by-status" class="sortable-header p-4 text-[11px] font-black uppercase tracking-wider text-center text-slate-500 dark:text-slate-400">Status <span></span></th>
+                                <th class="p-4 text-[11px] font-black uppercase tracking-wider text-center text-slate-400">Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentListTable" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+                    </table>
+                </div>
+
+                <!-- Cartões Mobile -->
+                <div id="studentListCards" class="md:hidden p-2.5 sm:p-4 flex flex-col gap-2.5 sm:gap-3 bg-slate-50/60 dark:bg-slate-950/40"></div>
+
+                <!-- Estados vazios -->
+                <div id="empty-state" class="hidden text-center p-8 sm:p-12">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-3 sm:mb-4 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+                        <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                    </div>
+                    <p class="font-display font-extrabold text-slate-700 dark:text-slate-200 text-sm sm:text-base">Nenhum aluno cadastrado</p>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Adicione um aluno acima ou use "Colar Lista".</p>
+                </div>
+                <div id="empty-search-state" class="hidden text-center p-8 sm:p-12">
+                    <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-3 sm:mb-4 rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400">
+                        <svg class="w-7 h-7 sm:w-8 sm:h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <p class="font-display font-extrabold text-slate-700 dark:text-slate-200 text-sm sm:text-base">Nenhum resultado</p>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Tente outro termo de busca.</p>
                 </div>
             </section>
-
-            <!-- Ações e Exportação -->
-            <section class="bg-white dark:bg-slate-800 shadow-lg rounded-2xl p-5 sm:p-6 border border-slate-200/70 dark:border-slate-700">
-                <h2 class="text-lg font-bold mb-4 text-slate-800 dark:text-white">Ações em Massa e Dados</h2>
-                <div class="flex flex-wrap gap-2">
-                    <button id="markAllPresentBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium py-2 px-3.5 rounded-xl transition text-xs sm:text-sm">
-                        Marcar Todos (P)
-                    </button>
-                    <button id="markAbsenteesBtn" class="bg-orange-500 hover:bg-orange-600 text-white font-medium py-2 px-3.5 rounded-xl transition text-xs sm:text-sm">
-                        Ausentes (F)
-                    </button>
-                    <button id="clearAllBtn" class="bg-accent-500 hover:bg-accent-600 text-white font-medium py-2 px-3.5 rounded-xl transition text-xs sm:text-sm">
-                        Limpar Dia
-                    </button>
-                    <button id="exportPdfBtn" class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-3.5 rounded-xl transition text-xs sm:text-sm">
-                        Baixar PDF
-                    </button>
-                    <button id="exportCsvBtn" class="bg-slate-600 hover:bg-slate-700 text-white font-medium py-2 px-3.5 rounded-xl transition text-xs sm:text-sm">
-                        Exportar CSV
-                    </button>
-                    <button id="shareBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2 px-3.5 rounded-xl transition text-xs sm:text-sm">
-                        Compartilhar
-                    </button>
-                </div>
-            </section>
-        </div>
-
-        <!-- Card da Lista de Presença -->
-        <section id="attendance-card-section" class="bg-white dark:bg-slate-800 shadow-lg rounded-2xl overflow-hidden border border-slate-200/70 dark:border-slate-700">
-            <!-- Cabeçalho da Tabela + Busca + Resumo -->
-            <div class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-700">
-                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
-                    <div>
-                        <h2 class="text-xl font-bold text-slate-800 dark:text-white">Lista da Turma</h2>
-                        <p id="list-date-display" class="text-slate-500 dark:text-slate-400 text-sm mt-0.5"></p>
-                    </div>
-                    <div class="relative w-full sm:w-64">
-                        <input type="text" id="searchStudent" placeholder="Buscar aluno..." class="w-full py-2 pl-9 pr-3 text-sm border border-slate-300 dark:border-slate-600 rounded-xl bg-slate-50 dark:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
-                    </div>
-                </div>
-                <!-- Resumo Dinâmico -->
-                <div id="attendance-summary" class="mt-4 flex flex-wrap gap-2 text-xs sm:text-sm"></div>
-            </div>
-
-            <!-- Visualização em Tabela (Desktop / Tablet) -->
-            <div class="hidden md:block overflow-x-auto">
-                <table class="w-full text-left">
-                    <thead class="bg-slate-50 dark:bg-slate-700/50 border-b border-slate-200 dark:border-slate-700">
-                        <tr>
-                            <th class="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-300 w-16">#</th>
-                            <th id="sort-by-name" class="sortable-header p-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-300">Nome do Aluno <span></span></th>
-                            <th id="sort-by-status" class="sortable-header p-4 text-xs font-semibold uppercase tracking-wider text-center text-slate-500 dark:text-slate-300">Status <span></span></th>
-                            <th class="p-4 text-xs font-semibold uppercase tracking-wider text-center text-slate-500 dark:text-slate-300 actions-col">Ações</th>
-                        </tr>
-                    </thead>
-                    <tbody id="studentListTable" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
-                </table>
-            </div>
-
-            <!-- Visualização em Cartões (Mobile) -->
-            <div id="studentListCards" class="md:hidden p-4 flex flex-col gap-3 bg-slate-50 dark:bg-slate-900/40"></div>
-
-            <!-- Estados Vazios -->
-            <div id="empty-state" class="hidden text-center p-10 text-slate-500 dark:text-slate-400">
-                <p class="font-semibold text-base">Nenhum aluno cadastrado nesta turma.</p>
-                <p class="text-sm mt-1">Adicione um aluno acima ou use o botão "Colar Lista".</p>
-            </div>
-            <div id="empty-search-state" class="hidden text-center p-10 text-slate-500 dark:text-slate-400">
-                <p class="font-semibold text-base">Nenhum aluno encontrado para a busca.</p>
-            </div>
-        </section>
         </div>
 
         <!-- ==================== VISÃO: GRADE ESCOLAR ==================== -->
         <div id="view-schedule" class="hidden">
-            <div class="bg-white dark:bg-slate-800 shadow-lg rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700">
-                <!-- Barra de controles da Grade -->
-                <div class="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 flex flex-wrap justify-between items-center gap-3">
-                    <div class="flex items-center gap-3">
-                        <div class="flex items-center bg-accent-400 dark:bg-accent-500 px-3 py-1.5 rounded-xl shadow-sm">
-                            <span id="sch-status-dot" class="w-2.5 h-2.5 rounded-full bg-red-600 mr-2"></span>
-                            <span id="sch-clock" class="font-mono font-bold text-slate-900 text-xs sm:text-sm">00:00:00</span>
+            <div class="card overflow-hidden">
+
+                <!-- Controles -->
+                <div class="p-2.5 sm:p-4 border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/40 flex flex-wrap justify-between items-center gap-2 sm:gap-3">
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <div class="inline-flex items-center gap-1.5 sm:gap-2 bg-accent-400 dark:bg-accent-500 px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-xl shadow-md shadow-accent-500/25">
+                            <span id="sch-status-dot" class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-rose-500"></span>
+                            <span id="sch-clock" class="font-mono font-extrabold text-slate-900 text-[11px] sm:text-sm tabular-nums">00:00:00</span>
                         </div>
-                        <span id="sch-date" class="text-xs font-bold uppercase text-slate-500 dark:text-slate-400"></span>
+                        <span id="sch-date" class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400"></span>
                     </div>
-                    <div class="flex items-center gap-2">
-                        <button id="sch-edit-btn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-brand-500 hover:text-white transition">
-                            Editar Grade
-                        </button>
-                        <button id="sch-pdf-btn" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-brand-500 hover:bg-brand-600 text-white shadow-sm transition">
-                            PDF da Grade
-                        </button>
+                    <div class="flex items-center gap-1.5 sm:gap-2">
+                        <button id="sch-edit-btn" class="btn btn-sm btn-secondary">Editar Grade</button>
+                        <button id="sch-pdf-btn" class="btn btn-sm btn-primary">PDF da Grade</button>
                     </div>
                 </div>
 
-                <!-- Área exportável da Grade -->
-                <div id="sch-export-area" class="bg-white dark:bg-slate-800">
-                    <!-- Metadados e Progresso -->
-                    <div class="p-4 sm:p-5 bg-slate-100/70 dark:bg-slate-900/40 border-b border-slate-200 dark:border-slate-700">
-                        <div class="flex flex-wrap justify-between items-center gap-3 mb-3">
-                            <div class="flex items-center gap-2 text-xs font-bold">
-                                <span class="text-slate-400 uppercase">Entrada:</span>
-                                <input id="sch-start-input" type="text" value="19:00" readonly class="sch-edit-field w-14 text-center font-mono font-bold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg py-1 text-brand-600 dark:text-brand-400">
-                                <span class="text-slate-400 uppercase ml-2">Saída:</span>
-                                <span id="sch-end-display" class="font-mono font-bold px-2 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg">--:--</span>
-                                <span id="sch-duration-display" class="font-mono font-bold px-2.5 py-1 bg-accent-400 dark:bg-accent-500 text-slate-900 rounded-lg">0H 00MIN</span>
+                <!-- Área exportável -->
+                <div id="sch-export-area" class="bg-white dark:bg-slate-900">
+
+                    <!-- Metadados + progresso -->
+                    <div class="p-3.5 sm:p-5 bg-slate-50/60 dark:bg-slate-950/40 border-b border-slate-200/80 dark:border-slate-800">
+                        <div class="flex flex-wrap justify-between items-center gap-2 sm:gap-3 mb-2.5 sm:mb-3">
+                            <div class="flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-bold flex-wrap">
+                                <span class="text-slate-400 uppercase tracking-wider">Entrada:</span>
+                                <input id="sch-start-input" type="text" value="19:00" readonly
+                                       class="sch-input sch-edit-field w-[calc(5ch_+_0.75rem)] text-center font-mono font-extrabold text-brand-600 dark:text-brand-400 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg py-1">
+                                <span class="text-slate-400 uppercase tracking-wider ml-1.5 sm:ml-2">Saída:</span>
+                                <span id="sch-end-display" class="font-mono font-extrabold px-2 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg">--:--</span>
+                                <span id="sch-duration-display" class="font-mono font-extrabold px-2 sm:px-2.5 py-1 bg-accent-400 dark:bg-accent-500 text-slate-900 rounded-lg">0H 00MIN</span>
                             </div>
                         </div>
-                        <div class="flex justify-between text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400 mb-1">
-                            <span>Progresso da Jornada Escolar</span>
+                        <div class="flex justify-between text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">
+                            <span>Progresso da Jornada</span>
                             <span id="sch-progress-pct" class="font-mono text-brand-600 dark:text-brand-400">0%</span>
                         </div>
-                        <div class="h-2 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
-                            <div id="sch-progress-bar" class="h-full w-0 bg-gradient-to-r from-brand-500 to-accent-400 transition-all duration-1000"></div>
+                        <div class="h-1.5 sm:h-2 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                            <div id="sch-progress-bar" class="h-full w-0 bg-gradient-to-r from-brand-500 to-accent-400 transition-all duration-1000 rounded-full"></div>
                         </div>
                     </div>
 
@@ -365,12 +518,12 @@
                     <div class="hidden lg:block overflow-x-auto">
                         <table class="w-full border-collapse">
                             <thead>
-                                <tr class="bg-slate-100 dark:bg-slate-700/60 text-[11px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-700">
-                                    <th class="p-3 border-r border-slate-200 dark:border-slate-700 w-32">Horário</th>
-                                    <th data-sch-day="1" class="p-3 border-r border-slate-200 dark:border-slate-700">Segunda</th>
-                                    <th data-sch-day="2" class="p-3 border-r border-slate-200 dark:border-slate-700">Terça</th>
-                                    <th data-sch-day="3" class="p-3 border-r border-slate-200 dark:border-slate-700">Quarta</th>
-                                    <th data-sch-day="4" class="p-3 border-r border-slate-200 dark:border-slate-700">Quinta</th>
+                                <tr class="bg-slate-100/80 dark:bg-slate-800/60 text-[10px] font-black uppercase tracking-wider text-slate-600 dark:text-slate-300 border-b border-slate-200 dark:border-slate-800">
+                                    <th class="p-3 border-r border-slate-200 dark:border-slate-800 w-32">Horário</th>
+                                    <th data-sch-day="1" class="p-3 border-r border-slate-200 dark:border-slate-800">Segunda</th>
+                                    <th data-sch-day="2" class="p-3 border-r border-slate-200 dark:border-slate-800">Terça</th>
+                                    <th data-sch-day="3" class="p-3 border-r border-slate-200 dark:border-slate-800">Quarta</th>
+                                    <th data-sch-day="4" class="p-3 border-r border-slate-200 dark:border-slate-800">Quinta</th>
                                     <th data-sch-day="5" class="p-3">Sexta</th>
                                 </tr>
                             </thead>
@@ -379,7 +532,7 @@
                     </div>
 
                     <!-- Cartões Mobile -->
-                    <div id="sch-mobile-body" class="lg:hidden p-4 space-y-5"></div>
+                    <div id="sch-mobile-body" class="lg:hidden p-3 sm:p-4 space-y-4 sm:space-y-5"></div>
                 </div>
             </div>
         </div>
@@ -387,156 +540,167 @@
 
     <!-- ==================== MODAIS ==================== -->
 
-    <!-- Modal de Confirmação -->
-    <div id="confirmationModal" class="modal-backdrop fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-[60]">
-        <div class="modal-content bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-6 w-full max-w-sm border border-slate-200 dark:border-slate-700">
-            <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2" id="modalTitle">Confirmar</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-300 mb-6" id="modalMessage"></p>
-            <div class="flex justify-end gap-3">
-                <button class="modal-close-btn px-4 py-2 text-sm font-medium bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-xl hover:bg-slate-300 dark:hover:bg-slate-600 transition">Cancelar</button>
-                <button id="confirmButton" class="px-4 py-2 text-sm font-semibold bg-red-600 text-white rounded-xl hover:bg-red-700 transition">Confirmar</button>
+    <!-- Confirmação -->
+    <div id="confirmationModal" class="modal-backdrop fixed inset-0 bg-slate-950/60 flex items-center justify-center p-4 z-[60]">
+        <div class="modal-content card p-4 sm:p-6 w-full max-w-sm">
+            <div class="flex items-start gap-2.5 sm:gap-3 mb-3 sm:mb-4">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-rose-100 dark:bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+                </div>
+                <div class="min-w-0">
+                    <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 dark:text-white" id="modalTitle">Confirmar</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1" id="modalMessage"></p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 mt-4 sm:mt-6">
+                <button class="modal-close-btn btn btn-md btn-secondary">Cancelar</button>
+                <button id="confirmButton" class="btn btn-md btn-danger">Confirmar</button>
             </div>
         </div>
     </div>
 
-    <!-- Modal Colar Lista -->
-    <div id="pasteModal" class="modal-backdrop fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-[60]">
-        <div class="modal-content bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-6 w-full max-w-lg border border-slate-200 dark:border-slate-700">
-            <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-2">Colar Lista de Nomes</h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Cole um nome por linha. Linhas em branco ou nomes duplicados serão ignorados.</p>
-            <textarea id="pasteTextarea" class="w-full h-44 p-3 text-sm border border-slate-300 dark:border-slate-600 rounded-xl bg-slate-50 dark:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-500" placeholder="Ana Clara&#10;Bruno Oliveira&#10;Carlos Eduardo..."></textarea>
-            <div class="flex justify-end gap-3 mt-5">
-                <button class="modal-close-btn px-4 py-2 text-sm font-medium bg-slate-200 dark:bg-slate-700 rounded-xl">Cancelar</button>
-                <button id="confirmPasteButton" class="px-4 py-2 text-sm font-semibold bg-teal-600 hover:bg-teal-700 text-white rounded-xl">Adicionar Alunos</button>
+    <!-- Colar Lista -->
+    <div id="pasteModal" class="modal-backdrop fixed inset-0 bg-slate-950/60 flex items-center justify-center p-4 z-[60]">
+        <div class="modal-content card p-4 sm:p-6 w-full max-w-lg">
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-1.5">Colar Lista de Nomes</h3>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-3 sm:mb-4">Cole um nome por linha. Duplicados e linhas vazias serão ignorados.</p>
+            <textarea id="pasteTextarea"
+                      class="input h-36 sm:h-44 resize-none font-mono text-xs sm:text-sm"
+                      placeholder="Ana Clara&#10;Bruno Oliveira&#10;Carlos Eduardo..."></textarea>
+            <div class="flex justify-end gap-2 mt-4 sm:mt-5">
+                <button class="modal-close-btn btn btn-md btn-secondary">Cancelar</button>
+                <button id="confirmPasteButton" class="btn btn-md bg-teal-500 hover:bg-teal-600 text-white shadow-md shadow-teal-500/25">Adicionar Alunos</button>
             </div>
         </div>
     </div>
 
-    <!-- Modal Gerir Turmas -->
-    <div id="manageClassesModal" class="modal-backdrop fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-[60]">
-        <div class="modal-content bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-6 w-full max-w-xl border border-slate-200 dark:border-slate-700">
-            <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-4">Gerir Turmas</h3>
-            <div class="flex flex-col sm:flex-row gap-2 mb-4">
-                <input type="text" id="newClassName" placeholder="Nome da nova turma..." class="flex-grow p-2.5 text-sm border border-slate-300 dark:border-slate-600 rounded-xl bg-slate-50 dark:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                <button id="addClassBtn" class="bg-brand-500 hover:bg-brand-600 text-white font-semibold py-2.5 px-4 rounded-xl text-sm">Criar Turma</button>
+    <!-- Gerir Turmas -->
+    <div id="manageClassesModal" class="modal-backdrop fixed inset-0 bg-slate-950/60 flex items-center justify-center p-4 z-[60]">
+        <div class="modal-content card p-4 sm:p-6 w-full max-w-xl">
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3 sm:mb-4">Gerir Turmas</h3>
+            <div class="flex flex-col sm:flex-row gap-2 mb-3 sm:mb-4">
+                <input type="text" id="newClassName" placeholder="Nome da nova turma..." class="input flex-1">
+                <button id="addClassBtn" class="btn btn-md btn-primary">Criar Turma</button>
             </div>
             <div id="classList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
-            <div class="flex justify-end mt-5">
-                <button class="modal-close-btn px-4 py-2 text-sm font-medium bg-slate-200 dark:bg-slate-700 rounded-xl">Fechar</button>
+            <div class="flex justify-end mt-4 sm:mt-5">
+                <button class="modal-close-btn btn btn-md btn-secondary">Fechar</button>
             </div>
         </div>
     </div>
 
-    <!-- Modal Histórico Individual do Aluno -->
-    <div id="historyModal" class="modal-backdrop fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-[60]">
-        <div class="modal-content bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-6 w-full max-w-lg border border-slate-200 dark:border-slate-700">
-            <div class="flex justify-between items-center mb-3">
-                <h3 class="text-lg font-bold text-slate-800 dark:text-white">Histórico do Aluno</h3>
-                <button class="modal-close-btn text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    <!-- Histórico -->
+    <div id="historyModal" class="modal-backdrop fixed inset-0 bg-slate-950/60 flex items-center justify-center p-4 z-[60]">
+        <div class="modal-content card p-4 sm:p-6 w-full max-w-lg">
+            <div class="flex justify-between items-start mb-3">
+                <div>
+                    <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Histórico do Aluno</h3>
+                    <p id="historyStudentName" class="text-xs sm:text-sm font-bold text-brand-600 dark:text-brand-400 mt-0.5"></p>
+                </div>
+                <button class="modal-close-btn icon-btn">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
-            <p id="historyStudentName" class="text-sm font-semibold text-brand-600 dark:text-brand-400 mb-4"></p>
-            <div class="max-h-80 overflow-y-auto border border-slate-200 dark:border-slate-700 rounded-xl">
-                <table class="w-full text-left text-sm">
-                    <thead class="bg-slate-50 dark:bg-slate-700/60 sticky top-0">
+            <div class="max-h-72 sm:max-h-80 overflow-y-auto border border-slate-200 dark:border-slate-800 rounded-xl">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-slate-50 dark:bg-slate-800/60 sticky top-0">
                         <tr>
-                            <th class="p-3 font-semibold">Data</th>
-                            <th class="p-3 font-semibold text-right">Status</th>
+                            <th class="p-2.5 sm:p-3 font-bold text-[10px] sm:text-xs uppercase tracking-wider text-slate-500">Data</th>
+                            <th class="p-2.5 sm:p-3 font-bold text-[10px] sm:text-xs uppercase tracking-wider text-slate-500 text-right">Status</th>
                         </tr>
                     </thead>
-                    <tbody id="historyListBody" class="divide-y divide-slate-200 dark:divide-slate-700"></tbody>
+                    <tbody id="historyListBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
                 </table>
             </div>
         </div>
     </div>
 
-    <!-- Modal Relatório de Assiduidade -->
-    <div id="reportsModal" class="modal-backdrop fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-[60]">
-        <div class="modal-content bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-6 w-full max-w-4xl border border-slate-200 dark:border-slate-700">
-            <div class="flex justify-between items-center mb-4">
+    <!-- Relatório -->
+    <div id="reportsModal" class="modal-backdrop fixed inset-0 bg-slate-950/60 flex items-center justify-center p-4 z-[60]">
+        <div class="modal-content card p-4 sm:p-6 w-full max-w-4xl">
+            <div class="flex justify-between items-start mb-3 sm:mb-4">
                 <div>
-                    <h3 class="text-lg font-bold text-slate-800 dark:text-white">Relatório de Assiduidade</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Consolidado geral de todos os dias registrados na turma atual.</p>
+                    <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Relatório de Assiduidade</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">Consolidado de todos os dias registrados na turma atual.</p>
                 </div>
-                <button class="modal-close-btn text-slate-400 hover:text-slate-600">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                <button class="modal-close-btn icon-btn">
+                    <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
                 </button>
             </div>
-            <div id="reports-content" class="max-h-[65vh] overflow-y-auto border border-slate-200 dark:border-slate-700 rounded-xl"></div>
+            <div id="reports-content" class="max-h-[60vh] sm:max-h-[65vh] overflow-y-auto border border-slate-200 dark:border-slate-800 rounded-xl"></div>
         </div>
     </div>
 
-    <!-- Modal Diário de Classe Mensal -->
-    <div id="diaryModal" class="modal-backdrop fixed inset-0 bg-black/50 flex items-center justify-center p-2 sm:p-4 z-[60]">
-        <div class="modal-content bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-5 sm:p-6 w-full max-w-7xl border border-slate-200 dark:border-slate-700">
-            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
+    <!-- Diário Mensal -->
+    <div id="diaryModal" class="modal-backdrop fixed inset-0 bg-slate-950/60 flex items-center justify-center p-2 sm:p-4 z-[60]">
+        <div class="modal-content card p-3 sm:p-6 w-full max-w-7xl">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2.5 sm:gap-3 mb-3 sm:mb-4">
                 <div>
-                    <h3 class="text-lg font-bold text-slate-800 dark:text-white">Diário de Classe Mensal</h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">Clique em qualquer célula para alternar entre P, F, J e vazio.</p>
+                    <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">Diário de Classe Mensal</h3>
+                    <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-0.5">Clique em qualquer célula para alternar entre P, F, J e vazio.</p>
                 </div>
-                <div class="flex items-center gap-2 bg-slate-100 dark:bg-slate-700 p-1 rounded-xl">
-                    <button id="prev-month-btn" class="px-3 py-1 rounded-lg hover:bg-white dark:hover:bg-slate-600 font-bold">&lt;</button>
-                    <span id="diary-month-year" class="text-sm font-semibold w-36 text-center"></span>
-                    <button id="next-month-btn" class="px-3 py-1 rounded-lg hover:bg-white dark:hover:bg-slate-600 font-bold">&gt;</button>
+                <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+                    <button id="prev-month-btn" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg hover:bg-white dark:hover:bg-slate-700 font-extrabold transition">‹</button>
+                    <span id="diary-month-year" class="text-xs sm:text-sm font-bold w-32 sm:w-36 text-center"></span>
+                    <button id="next-month-btn" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg hover:bg-white dark:hover:bg-slate-700 font-extrabold transition">›</button>
                 </div>
             </div>
-            <div id="diary-content" class="max-h-[65vh] overflow-auto border border-slate-200 dark:border-slate-700 rounded-xl"></div>
-            <div class="flex justify-end mt-4">
-                <button class="modal-close-btn px-4 py-2 text-sm font-medium bg-slate-200 dark:bg-slate-700 rounded-xl">Fechar</button>
+            <div id="diary-content" class="max-h-[60vh] sm:max-h-[65vh] overflow-auto border border-slate-200 dark:border-slate-800 rounded-xl"></div>
+            <div class="flex justify-end mt-3 sm:mt-4">
+                <button class="modal-close-btn btn btn-md btn-secondary">Fechar</button>
             </div>
         </div>
     </div>
 
-    <!-- Modal Gráficos -->
-    <div id="chartsModal" class="modal-backdrop fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-[60]">
-        <div class="modal-content bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-6 w-full max-w-xl border border-slate-200 dark:border-slate-700">
-            <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-4">Estatísticas Visuais da Turma</h3>
+    <!-- Gráficos -->
+    <div id="chartsModal" class="modal-backdrop fixed inset-0 bg-slate-950/60 flex items-center justify-center p-4 z-[60]">
+        <div class="modal-content card p-4 sm:p-6 w-full max-w-xl">
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3 sm:mb-4">Estatísticas Visuais da Turma</h3>
             <div class="w-full max-w-sm mx-auto">
                 <canvas id="attendance-chart"></canvas>
             </div>
-            <div class="flex justify-end mt-5">
-                <button class="modal-close-btn px-4 py-2 text-sm font-medium bg-slate-200 dark:bg-slate-700 rounded-xl">Fechar</button>
+            <div class="flex justify-end mt-4 sm:mt-5">
+                <button class="modal-close-btn btn btn-md btn-secondary">Fechar</button>
             </div>
         </div>
     </div>
 
-    <!-- Modal Definições e Backup -->
-    <div id="settingsModal" class="modal-backdrop fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-[60]">
-        <div class="modal-content bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-6 w-full max-w-md border border-slate-200 dark:border-slate-700">
-            <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-4">Definições e Backup</h3>
-            <div class="space-y-4">
+    <!-- Definições -->
+    <div id="settingsModal" class="modal-backdrop fixed inset-0 bg-slate-950/60 flex items-center justify-center p-4 z-[60]">
+        <div class="modal-content card p-4 sm:p-6 w-full max-w-md">
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3 sm:mb-4">Definições e Backup</h3>
+            <div class="space-y-3 sm:space-y-5">
                 <div>
-                    <label class="flex items-center gap-2 text-sm font-medium cursor-pointer mb-3">
+                    <label class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold cursor-pointer mb-2.5 sm:mb-3">
                         <input type="checkbox" id="requireLoginToggle" class="w-4 h-4 accent-brand-500 rounded">
                         Exigir senha ao abrir o app
                     </label>
-                    <label for="newPassword" class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Alterar Senha (mín. 4 caracteres)</label>
-                    <input type="password" id="newPassword" placeholder="Nova senha..." class="w-full p-2.5 text-sm border border-slate-300 dark:border-slate-600 rounded-xl bg-slate-50 dark:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <label for="newPassword" class="block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Alterar Senha (mín. 4 caracteres)</label>
+                    <input type="password" id="newPassword" placeholder="Nova senha..." class="input">
                 </div>
-                <div class="pt-3 border-t border-slate-200 dark:border-slate-700">
-                    <h4 class="text-sm font-semibold mb-2">Backup Completo (JSON)</h4>
+                <div class="pt-3 sm:pt-4 border-t border-slate-200 dark:border-slate-800">
+                    <h4 class="text-xs sm:text-sm font-bold mb-2 sm:mb-2.5">Backup Completo (JSON)</h4>
                     <div class="flex flex-wrap gap-2">
-                        <button id="exportDataBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white py-2 px-3.5 rounded-xl text-xs font-semibold">Exportar Backup</button>
-                        <label class="bg-accent-500 hover:bg-accent-600 text-white py-2 px-3.5 rounded-xl text-xs font-semibold cursor-pointer">
+                        <button id="exportDataBtn" class="btn btn-sm btn-emerald">Exportar Backup</button>
+                        <label class="btn btn-sm bg-accent-500 hover:bg-accent-600 text-white shadow-md shadow-accent-500/25 cursor-pointer">
                             Restaurar Backup
                             <input type="file" id="importDataInput" class="hidden" accept=".json">
                         </label>
                     </div>
                 </div>
             </div>
-            <div class="flex justify-end gap-3 mt-6">
-                <button class="modal-close-btn px-4 py-2 text-sm font-medium bg-slate-200 dark:bg-slate-700 rounded-xl">Cancelar</button>
-                <button id="saveSettingsBtn" class="px-4 py-2 text-sm font-semibold bg-brand-500 hover:bg-brand-600 text-white rounded-xl">Salvar</button>
+            <div class="flex justify-end gap-2 mt-4 sm:mt-6">
+                <button class="modal-close-btn btn btn-md btn-secondary">Cancelar</button>
+                <button id="saveSettingsBtn" class="btn btn-md btn-primary">Salvar</button>
             </div>
         </div>
     </div>
 
     <!-- Toasts -->
-    <div id="toast" class="toast fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 text-white text-sm font-medium py-2.5 px-5 rounded-full shadow-xl z-[70]"></div>
-    <div id="undo-toast" class="toast fixed bottom-16 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm py-2.5 px-5 rounded-full shadow-xl z-[70] flex items-center gap-4">
+    <div id="toast" class="toast fixed bottom-5 left-1/2 -translate-x-1/2 text-white text-sm font-semibold py-2.5 px-5 rounded-full shadow-2xl z-[70] max-w-[90vw]"></div>
+    <div id="undo-toast" class="toast fixed bottom-20 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm py-2.5 px-5 rounded-full shadow-2xl z-[70] flex items-center gap-4 border border-slate-700">
         <span id="undo-message"></span>
-        <button id="undo-btn" class="font-bold text-accent-400 hover:underline">Desfazer</button>
+        <button id="undo-btn" class="font-extrabold text-accent-400 hover:text-accent-300 transition">Desfazer</button>
     </div>
 
     <!-- ==================== SCRIPT PRINCIPAL ==================== -->
@@ -550,9 +714,9 @@
             const DEFAULT_PASS = '1234';
 
             const STATUSES = {
-                P: { id: 'P', label: 'Presente', emoji: '✅', badge: 'bg-green-100 text-green-800 dark:bg-green-900/50 dark:text-green-300', cell: 'bg-green-600 text-white' },
-                F: { id: 'F', label: 'Falta', emoji: '❌', badge: 'bg-red-100 text-red-800 dark:bg-red-900/50 dark:text-red-300', cell: 'bg-red-600 text-white' },
-                J: { id: 'J', label: 'Justificado', emoji: '⚠️', badge: 'bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300', cell: 'bg-amber-500 text-white' },
+                P: { id: 'P', label: 'Presente', emoji: '✅', badge: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-400', cell: 'bg-emerald-500 text-white' },
+                F: { id: 'F', label: 'Falta', emoji: '❌', badge: 'bg-rose-100 text-rose-700 dark:bg-rose-500/15 dark:text-rose-400', cell: 'bg-rose-500 text-white' },
+                J: { id: 'J', label: 'Justificado', emoji: '⚠️', badge: 'bg-amber-100 text-amber-700 dark:bg-amber-500/15 dark:text-amber-400', cell: 'bg-amber-500 text-white' },
             };
 
             const generateUUID = () => (typeof crypto !== 'undefined' && crypto.randomUUID)
@@ -561,7 +725,7 @@
 
             let state = {
                 password: btoa(DEFAULT_PASS),
-                requireLogin: false, // Inicia liberado para uso imediato; pode ativar em Definições
+                requireLogin: false,
                 activeClassId: null,
                 classes: []
             };
@@ -594,18 +758,14 @@
                             state = { ...state, ...parsed };
                         }
                     }
-                } catch (e) {
-                    console.error('Erro ao carregar dados:', e);
-                }
+                } catch (e) { console.error('Erro ao carregar dados:', e); }
                 if (state.classes.length === 0) {
                     const initial = createClassObj('2° Ano');
                     state.classes.push(initial);
                     state.activeClassId = initial.id;
                     saveState(true);
                 }
-                if (!getActiveClass()) {
-                    state.activeClassId = state.classes[0].id;
-                }
+                if (!getActiveClass()) state.activeClassId = state.classes[0].id;
             };
 
             const saveState = (immediate = false) => {
@@ -615,9 +775,7 @@
                         const ind = $('#saving-indicator');
                         ind.classList.remove('opacity-0');
                         setTimeout(() => ind.classList.add('opacity-0'), 1400);
-                    } catch (e) {
-                        showToast('Erro ao salvar no navegador.', 'error');
-                    }
+                    } catch (e) { showToast('Erro ao salvar no navegador.', 'error'); }
                 };
                 clearTimeout(saveTimer);
                 if (immediate) persist();
@@ -636,8 +794,8 @@
             const showToast = (msg, type = 'default', ms = 2800) => {
                 const t = $('#toast');
                 t.textContent = msg;
-                t.className = 'toast fixed bottom-5 left-1/2 -translate-x-1/2 text-white text-sm font-medium py-2.5 px-5 rounded-full shadow-xl z-[70] show';
-                if (type === 'error') t.classList.add('bg-red-600');
+                t.className = 'toast fixed bottom-5 left-1/2 -translate-x-1/2 text-white text-sm font-semibold py-2.5 px-5 rounded-full shadow-2xl z-[70] max-w-[90vw] show';
+                if (type === 'error') t.classList.add('bg-rose-600');
                 else if (type === 'success') t.classList.add('bg-emerald-600');
                 else t.classList.add('bg-slate-800');
                 clearTimeout(t._timer);
@@ -650,10 +808,7 @@
                 const ut = $('#undo-toast');
                 ut.classList.add('show');
                 clearTimeout(ut._timer);
-                ut._timer = setTimeout(() => {
-                    ut.classList.remove('show');
-                    undoBuffer = null;
-                }, 5500);
+                ut._timer = setTimeout(() => { ut.classList.remove('show'); undoBuffer = null; }, 5500);
             };
 
             const openModal = (id) => $(id).classList.add('active');
@@ -665,14 +820,11 @@
                 const btn = $('#confirmButton');
                 const freshBtn = btn.cloneNode(true);
                 btn.parentNode.replaceChild(freshBtn, btn);
-                freshBtn.addEventListener('click', () => {
-                    closeAllModals();
-                    onConfirm();
-                });
+                freshBtn.addEventListener('click', () => { closeAllModals(); onConfirm(); });
                 openModal('#confirmationModal');
             };
 
-            // --- Renderização Principal ---
+            // --- Renderização ---
             const updateDateDisplay = () => {
                 const val = $('#attendanceDate').value;
                 if (!val) return;
@@ -693,11 +845,7 @@
                     .join('');
             };
 
-            const renderAll = () => {
-                updateClassHeader();
-                updateDateDisplay();
-                renderStudents();
-            };
+            const renderAll = () => { updateClassHeader(); updateDateDisplay(); renderStudents(); };
 
             const renderStudents = () => {
                 const cls = getActiveClass();
@@ -711,12 +859,9 @@
 
                 const sorted = [...cls.students].sort((a, b) => {
                     if (sortState.key === 'name') {
-                        return sortState.asc
-                            ? a.name.localeCompare(b.name, 'pt-BR')
-                            : b.name.localeCompare(a.name, 'pt-BR');
+                        return sortState.asc ? a.name.localeCompare(b.name, 'pt-BR') : b.name.localeCompare(a.name, 'pt-BR');
                     }
-                    const sa = daily[a.id] || 'Z';
-                    const sb = daily[b.id] || 'Z';
+                    const sa = daily[a.id] || 'Z', sb = daily[b.id] || 'Z';
                     if (sa !== sb) return sortState.asc ? sa.localeCompare(sb) : sb.localeCompare(sa);
                     return a.name.localeCompare(b.name, 'pt-BR');
                 });
@@ -729,24 +874,25 @@
                 tbody.innerHTML = filtered.map((student, idx) => {
                     const st = daily[student.id] || '';
                     return `
-                        <tr data-id="${student.id}" class="hover:bg-slate-50 dark:hover:bg-slate-700/40 transition-colors">
-                            <td class="p-4 text-sm font-mono text-slate-400">${idx + 1}</td>
-                            <td class="p-4 font-medium">
-                                <span contenteditable="true" class="edit-name px-1 -ml-1 rounded">${student.name}</span>
+                        <tr data-id="${student.id}" class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+                            <td class="p-4 text-xs font-mono text-slate-400">${String(idx + 1).padStart(2, '0')}</td>
+                            <td class="p-4">
+                                <span contenteditable="true" class="edit-name font-semibold text-slate-800 dark:text-slate-100">${student.name}</span>
                             </td>
-                            <td class="p-4 text-center">
-                                <div class="inline-flex items-center gap-1.5 status-buttons">
+                            <td class="p-4">
+                                <div class="inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl">
                                     ${['P', 'F', 'J'].map(code => `
-                                        <button data-status="${code}" title="${STATUSES[code].label}" class="status-btn status-btn-${code} ${st === code ? 'active' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'} w-9 h-9 rounded-lg text-xs font-bold transition-all hover:opacity-90">${code}</button>
+                                        <button data-status="${code}" title="${STATUSES[code].label}"
+                                                class="status-btn status-btn-${code} w-9 h-9 text-xs ${st === code ? 'active' : ''}">${code}</button>
                                     `).join('')}
                                 </div>
                             </td>
-                            <td class="p-4 text-center actions-col">
-                                <div class="inline-flex items-center gap-1">
-                                    <button class="history-btn p-2 rounded-lg text-slate-400 hover:text-brand-500 hover:bg-brand-50 dark:hover:bg-slate-700" title="Ver histórico">
+                            <td class="p-4 text-right">
+                                <div class="inline-flex items-center gap-0.5">
+                                    <button class="history-btn icon-btn !p-1.5" title="Ver histórico">
                                         <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
                                     </button>
-                                    <button class="delete-btn p-2 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 dark:hover:bg-slate-700" title="Excluir aluno">
+                                    <button class="delete-btn icon-btn !p-1.5 hover:!text-rose-600 hover:!bg-rose-50 dark:hover:!bg-rose-500/10" title="Excluir aluno">
                                         <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                                     </button>
                                 </div>
@@ -758,47 +904,57 @@
                 cards.innerHTML = filtered.map((student, idx) => {
                     const st = daily[student.id] || '';
                     return `
-                        <div data-id="${student.id}" class="bg-white dark:bg-slate-800 rounded-xl p-4 shadow-sm border border-slate-200 dark:border-slate-700">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="text-xs font-mono text-slate-400">#${idx + 1}</span>
-                                <div class="flex gap-1">
-                                    <button class="history-btn p-1.5 rounded-lg text-slate-400 hover:text-brand-500" title="Histórico">
+                        <div data-id="${student.id}" class="bg-white dark:bg-slate-900 rounded-xl p-3 border border-slate-200 dark:border-slate-800 shadow-sm animate-fade-up">
+                            <div class="flex justify-between items-start gap-2 mb-2.5">
+                                <div class="min-w-0 flex-1">
+                                    <span class="text-[11px] font-mono font-bold text-slate-400">#${String(idx + 1).padStart(2, '0')}</span>
+                                    <p class="font-bold text-slate-800 dark:text-white edit-name truncate text-sm" contenteditable="true">${student.name}</p>
+                                </div>
+                                <div class="flex gap-0.5 shrink-0">
+                                    <button class="history-btn icon-btn !p-1.5">
                                         <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v5h5"/><path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"/><path d="M12 7v5l4 2"/></svg>
                                     </button>
-                                    <button class="delete-btn p-1.5 rounded-lg text-slate-400 hover:text-red-500" title="Excluir">
+                                    <button class="delete-btn icon-btn !p-1.5 hover:!text-rose-600 hover:!bg-rose-50 dark:hover:!bg-rose-500/10">
                                         <svg class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
                                     </button>
                                 </div>
                             </div>
-                            <p class="font-bold text-slate-800 dark:text-white mb-3 edit-name" contenteditable="true">${student.name}</p>
-                            <div class="grid grid-cols-3 gap-2">
+                            <div class="grid grid-cols-3 gap-1.5">
                                 ${['P', 'F', 'J'].map(code => `
-                                    <button data-status="${code}" class="status-btn status-btn-${code} ${st === code ? 'active' : 'bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200'} py-2 rounded-lg text-xs font-bold transition-all">${STATUSES[code].label}</button>
+                                    <button data-status="${code}"
+                                            class="status-btn status-btn-${code} py-2 text-xs ${st === code ? 'active' : ''}">${STATUSES[code].label}</button>
                                 `).join('')}
                             </div>
                         </div>
                     `;
                 }).join('');
 
-                // Atualiza indicadores de ordenação
                 $$('.sortable-header span').forEach(sp => sp.textContent = '');
                 $(`#sort-by-${sortState.key} span`).textContent = sortState.asc ? '▲' : '▼';
 
-                // Resumo
                 let p = 0, f = 0, j = 0;
                 cls.students.forEach(s => {
                     const st = daily[s.id];
-                    if (st === 'P') p++;
-                    else if (st === 'F') f++;
-                    else if (st === 'J') j++;
+                    if (st === 'P') p++; else if (st === 'F') f++; else if (st === 'J') j++;
                 });
                 const un = cls.students.length - (p + f + j);
+
                 $('#attendance-summary').innerHTML = `
-                    <span class="px-3 py-1 rounded-full font-semibold bg-slate-200 dark:bg-slate-700">Total: ${cls.students.length}</span>
-                    <span class="px-3 py-1 rounded-full font-semibold ${STATUSES.P.badge}">Presentes: ${p}</span>
-                    <span class="px-3 py-1 rounded-full font-semibold ${STATUSES.F.badge}">Faltas: ${f}</span>
-                    <span class="px-3 py-1 rounded-full font-semibold ${STATUSES.J.badge}">Justificados: ${j}</span>
-                    <span class="px-3 py-1 rounded-full font-semibold bg-slate-100 dark:bg-slate-700/60 text-slate-500 dark:text-slate-300">Não marcados: ${un}</span>
+                    <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Total: ${cls.students.length}
+                    </span>
+                    <span class="chip ${STATUSES.P.badge}">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Presentes: ${p}
+                    </span>
+                    <span class="chip ${STATUSES.F.badge}">
+                        <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Faltas: ${f}
+                    </span>
+                    <span class="chip ${STATUSES.J.badge}">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Justificados: ${j}
+                    </span>
+                    <span class="chip bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
+                        <span class="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600"></span>Não marcados: ${un}
+                    </span>
                 `;
             };
 
@@ -808,14 +964,12 @@
                 const name = $('#studentName').value.trim();
                 if (!cls || !name) return;
                 if (cls.students.some(s => s.name.toLowerCase() === name.toLowerCase())) {
-                    showToast('Este aluno já está na lista.', 'error');
-                    return;
+                    showToast('Este aluno já está na lista.', 'error'); return;
                 }
                 cls.students.push({ id: generateUUID(), name });
                 $('#studentName').value = '';
                 $('#studentName').focus();
-                saveState();
-                renderStudents();
+                saveState(); renderStudents();
                 showToast('Aluno adicionado!', 'success');
             };
 
@@ -825,8 +979,7 @@
                 if (!cls.history[date]) cls.history[date] = {};
                 if (cls.history[date][studentId] === status) delete cls.history[date][studentId];
                 else cls.history[date][studentId] = status;
-                saveState();
-                renderStudents();
+                saveState(); renderStudents();
             };
 
             const deleteStudent = (studentId) => {
@@ -836,12 +989,9 @@
                 const student = cls.students[idx];
                 confirmAction('Excluir Aluno', `Deseja remover "${student.name}" da turma?`, () => {
                     const backupHistory = {};
-                    Object.keys(cls.history).forEach(d => {
-                        if (cls.history[d][studentId]) backupHistory[d] = cls.history[d][studentId];
-                    });
+                    Object.keys(cls.history).forEach(d => { if (cls.history[d][studentId]) backupHistory[d] = cls.history[d][studentId]; });
                     cls.students.splice(idx, 1);
-                    saveState();
-                    renderStudents();
+                    saveState(); renderStudents();
                     showUndo(`"${student.name}" removido.`, { type: 'student', classId: cls.id, student, idx, backupHistory });
                 });
             };
@@ -854,28 +1004,25 @@
                 const dates = Object.keys(cls.history).sort().reverse();
                 const body = $('#historyListBody');
                 if (dates.length === 0) {
-                    body.innerHTML = '<tr><td colspan="2" class="p-6 text-center text-slate-400">Nenhum registro ainda.</td></tr>';
+                    body.innerHTML = '<tr><td colspan="2" class="p-6 text-center text-slate-400 text-sm">Nenhum registro ainda.</td></tr>';
                 } else {
                     body.innerHTML = dates.map(d => {
                         const st = cls.history[d][studentId];
                         const [y, m, day] = d.split('-');
                         const formatted = `${day}/${m}/${y}`;
                         const badge = st && STATUSES[st]
-                            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${STATUSES[st].badge}">${STATUSES[st].label}</span>`
+                            ? `<span class="chip ${STATUSES[st].badge}">${STATUSES[st].label}</span>`
                             : `<span class="text-xs text-slate-400">Não marcado</span>`;
-                        return `<tr><td class="p-3 font-mono text-xs">${formatted}</td><td class="p-3 text-right">${badge}</td></tr>`;
+                        return `<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50"><td class="p-2.5 sm:p-3 font-mono text-[11px] sm:text-xs text-slate-600 dark:text-slate-300">${formatted}</td><td class="p-2.5 sm:p-3 text-right">${badge}</td></tr>`;
                     }).join('');
                 }
                 openModal('#historyModal');
             };
 
-            // --- Relatório, Diário Mensal e Gráficos ---
+            // --- Relatório, Diário, Gráficos ---
             const openReports = () => {
                 const cls = getActiveClass();
-                if (!cls || cls.students.length === 0) {
-                    showToast('Adicione alunos para gerar relatórios.');
-                    return;
-                }
+                if (!cls || cls.students.length === 0) { showToast('Adicione alunos para gerar relatórios.'); return; }
                 const dates = Object.keys(cls.history);
                 const rows = [...cls.students]
                     .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'))
@@ -883,36 +1030,34 @@
                         let p = 0, f = 0, j = 0;
                         dates.forEach(d => {
                             const st = cls.history[d][s.id];
-                            if (st === 'P') p++;
-                            else if (st === 'F') f++;
-                            else if (st === 'J') j++;
+                            if (st === 'P') p++; else if (st === 'F') f++; else if (st === 'J') j++;
                         });
                         const totalMarked = p + f + j;
                         const freq = totalMarked > 0 ? Math.round(((p + j) / totalMarked) * 100) : 100;
-                        const freqColor = freq < 75 ? 'text-red-600 dark:text-red-400 font-bold' : 'text-emerald-600 dark:text-emerald-400 font-bold';
+                        const freqColor = freq < 75 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400';
                         return `
-                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-700/40">
-                                <td class="p-3 font-medium">${s.name}</td>
-                                <td class="p-3 text-center text-green-600 font-semibold">${p}</td>
-                                <td class="p-3 text-center text-red-600 font-semibold">${f}</td>
-                                <td class="p-3 text-center text-amber-600 font-semibold">${j}</td>
-                                <td class="p-3 text-right ${freqColor}">${freq}%</td>
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                                <td class="p-2.5 sm:p-3 font-semibold text-xs sm:text-sm">${s.name}</td>
+                                <td class="p-2.5 sm:p-3 text-center text-emerald-600 dark:text-emerald-400 font-bold text-xs sm:text-sm">${p}</td>
+                                <td class="p-2.5 sm:p-3 text-center text-rose-600 dark:text-rose-400 font-bold text-xs sm:text-sm">${f}</td>
+                                <td class="p-2.5 sm:p-3 text-center text-amber-600 dark:text-amber-400 font-bold text-xs sm:text-sm">${j}</td>
+                                <td class="p-2.5 sm:p-3 text-right font-extrabold ${freqColor} text-xs sm:text-sm">${freq}%</td>
                             </tr>
                         `;
                     }).join('');
 
                 $('#reports-content').innerHTML = `
-                    <table class="w-full text-left text-sm">
-                        <thead class="bg-slate-50 dark:bg-slate-700/60 sticky top-0">
+                    <table class="w-full text-left text-xs sm:text-sm">
+                        <thead class="bg-slate-50 dark:bg-slate-800/60 sticky top-0">
                             <tr>
-                                <th class="p-3 font-semibold">Aluno</th>
-                                <th class="p-3 text-center font-semibold">P</th>
-                                <th class="p-3 text-center font-semibold">F</th>
-                                <th class="p-3 text-center font-semibold">J</th>
-                                <th class="p-3 text-right font-semibold">Frequência</th>
+                                <th class="p-2.5 sm:p-3 font-bold text-[10px] sm:text-xs uppercase tracking-wider text-slate-500">Aluno</th>
+                                <th class="p-2.5 sm:p-3 text-center font-bold text-[10px] sm:text-xs uppercase tracking-wider text-emerald-600">P</th>
+                                <th class="p-2.5 sm:p-3 text-center font-bold text-[10px] sm:text-xs uppercase tracking-wider text-rose-600">F</th>
+                                <th class="p-2.5 sm:p-3 text-center font-bold text-[10px] sm:text-xs uppercase tracking-wider text-amber-600">J</th>
+                                <th class="p-2.5 sm:p-3 text-right font-bold text-[10px] sm:text-xs uppercase tracking-wider text-slate-500">Frequência</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-200 dark:divide-slate-700">${rows}</tbody>
+                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">${rows}</tbody>
                     </table>
                 `;
                 openModal('#reportsModal');
@@ -922,31 +1067,31 @@
                 const cls = getActiveClass();
                 if (!cls) return;
                 const dt = new Date(diaryState.year, diaryState.month, 1);
-                diaryState.year = dt.getFullYear();
-                diaryState.month = dt.getMonth();
+                diaryState.year = dt.getFullYear(); diaryState.month = dt.getMonth();
                 const label = dt.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
                 $('#diary-month-year').textContent = label.charAt(0).toUpperCase() + label.slice(1);
 
                 const days = new Date(diaryState.year, diaryState.month + 1, 0).getDate();
                 const week = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
 
-                let thead = '<thead><tr class="bg-slate-100 dark:bg-slate-700"><th class="p-2 sticky left-0 bg-slate-100 dark:bg-slate-700 text-left z-10 min-w-[140px]">Aluno</th>';
+                let thead = '<thead><tr class="bg-slate-100 dark:bg-slate-800">';
+                thead += '<th class="p-2 sm:p-2.5 sticky left-0 bg-slate-100 dark:bg-slate-800 text-left z-10 min-w-[120px] sm:min-w-[140px] text-[11px] sm:text-xs font-bold uppercase tracking-wider text-slate-500">Aluno</th>';
                 for (let d = 1; d <= days; d++) {
                     const dw = new Date(diaryState.year, diaryState.month, d).getDay();
-                    thead += `<th class="p-1.5 text-[11px] font-mono border-l border-slate-200 dark:border-slate-600">${d}<br>${week[dw]}</th>`;
+                    thead += `<th class="p-1 sm:p-1.5 text-[10px] sm:text-[10px] font-mono font-bold border-l border-slate-200 dark:border-slate-700 text-slate-500">${d}<br><span class="opacity-60">${week[dw]}</span></th>`;
                 }
                 thead += '</tr></thead>';
 
                 const students = [...cls.students].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
-                let tbody = '<tbody class="divide-y divide-slate-200 dark:divide-slate-700">' + students.map(s => {
+                let tbody = '<tbody class="divide-y divide-slate-100 dark:divide-slate-800">' + students.map(s => {
                     let tds = '';
                     for (let d = 1; d <= days; d++) {
                         const key = `${diaryState.year}-${String(diaryState.month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
                         const st = cls.history[key]?.[s.id] || '';
-                        const clsStyle = st && STATUSES[st] ? STATUSES[st].cell : 'bg-white dark:bg-slate-800 text-slate-400';
-                        tds += `<td data-student="${s.id}" data-date="${key}" class="diary-cell p-1.5 text-xs font-bold border-l border-slate-200 dark:border-slate-700 ${clsStyle}">${st || '·'}</td>`;
+                        const clsStyle = st && STATUSES[st] ? STATUSES[st].cell : 'bg-white dark:bg-slate-900 text-slate-300 dark:text-slate-600';
+                        tds += `<td data-student="${s.id}" data-date="${key}" class="diary-cell p-1 sm:p-1.5 text-[10px] font-bold border-l border-slate-100 dark:border-slate-800 ${clsStyle}">${st || '·'}</td>`;
                     }
-                    return `<tr><td class="p-2 sticky left-0 bg-white dark:bg-slate-800 font-medium text-xs text-left truncate max-w-[140px]">${s.name}</td>${tds}</tr>`;
+                    return `<tr><td class="p-2 sm:p-2.5 sticky left-0 bg-white dark:bg-slate-900 font-semibold text-[11px] sm:text-xs text-left truncate max-w-[120px] sm:max-w-[140px]">${s.name}</td>${tds}</tr>`;
                 }).join('') + '</tbody>';
 
                 $('#diary-content').innerHTML = `<table id="diary-table" class="w-full border-collapse">${thead}${tbody}</table>`;
@@ -958,9 +1103,7 @@
                 let p = 0, f = 0, j = 0;
                 Object.values(cls.history).forEach(day => {
                     Object.values(day).forEach(st => {
-                        if (st === 'P') p++;
-                        else if (st === 'F') f++;
-                        else if (st === 'J') j++;
+                        if (st === 'P') p++; else if (st === 'F') f++; else if (st === 'J') j++;
                     });
                 });
                 const isDark = document.documentElement.classList.contains('dark');
@@ -971,34 +1114,36 @@
                         labels: ['Presentes', 'Faltas', 'Justificados'],
                         datasets: [{
                             data: [p, f, j],
-                            backgroundColor: ['#16a34a', '#dc2626', '#f59e0b'],
-                            borderColor: isDark ? '#1e293b' : '#ffffff',
-                            borderWidth: 3
+                            backgroundColor: ['#10b981', '#f43f5e', '#f59e0b'],
+                            borderColor: isDark ? '#0f172a' : '#ffffff',
+                            borderWidth: 3,
+                            hoverOffset: 8
                         }]
                     },
                     options: {
                         responsive: true,
+                        cutout: '65%',
                         plugins: {
-                            legend: { position: 'bottom', labels: { color: isDark ? '#e2e8f0' : '#334155' } }
+                            legend: {
+                                position: 'bottom',
+                                labels: { color: isDark ? '#e2e8f0' : '#334155', padding: 16, font: { family: 'Inter', size: 12, weight: '600' }, usePointStyle: true, pointStyle: 'circle' }
+                            }
                         }
                     }
                 });
                 openModal('#chartsModal');
             };
 
-            // --- Exportação PDF, CSV e Compartilhamento ---
+            // --- Exportações ---
             const exportToPDF = () => {
-                if (typeof html2pdf === 'undefined') {
-                    showToast('Biblioteca de PDF indisponível no momento.', 'error');
-                    return;
-                }
+                if (typeof html2pdf === 'undefined') { showToast('Biblioteca de PDF indisponível no momento.', 'error'); return; }
                 const cls = getActiveClass();
                 const dateVal = $('#attendanceDate').value;
                 const [y, m, d] = dateVal.split('-');
                 const daily = cls.history[dateVal] || {};
 
                 const wrapper = document.createElement('div');
-                wrapper.style.padding = '24px';
+                wrapper.style.padding = '32px';
                 wrapper.style.background = '#ffffff';
                 wrapper.style.color = '#111827';
                 wrapper.style.fontFamily = 'Inter, sans-serif';
@@ -1010,25 +1155,26 @@
                         const label = st && STATUSES[st] ? STATUSES[st].label : 'Não marcado';
                         return `
                             <tr style="border-bottom:1px solid #e5e7eb;">
-                                <td style="padding:8px;font-size:12px;">${i + 1}</td>
-                                <td style="padding:8px;font-size:12px;font-weight:500;">${s.name}</td>
-                                <td style="padding:8px;font-size:12px;text-align:center;">${label}</td>
+                                <td style="padding:10px;font-size:12px;color:#6b7280;">${i + 1}</td>
+                                <td style="padding:10px;font-size:12px;font-weight:600;">${s.name}</td>
+                                <td style="padding:10px;font-size:12px;text-align:center;font-weight:600;">${label}</td>
                             </tr>
                         `;
                     }).join('');
 
                 wrapper.innerHTML = `
-                    <div style="text-align:center;margin-bottom:20px;">
-                        <h1 style="font-size:20px;font-weight:700;margin:0;color:#111827;">Lista de Presença - ${cls.name}</h1>
-                        <p style="font-size:12px;color:#4b5563;margin:6px 0 0;">Sala: ${cls.room} | Turno: ${cls.shift} | ${cls.bimester}</p>
-                        <p style="font-size:12px;color:#111827;font-weight:600;margin:4px 0 0;">Data: ${d}/${m}/${y}</p>
+                    <div style="text-align:center;margin-bottom:28px;padding-bottom:20px;border-bottom:2px solid #06b6d4;">
+                        <h1 style="font-size:22px;font-weight:800;margin:0;color:#0f172a;">Lista de Presença</h1>
+                        <p style="font-size:14px;font-weight:700;color:#06b6d4;margin:6px 0 0;">${cls.name}</p>
+                        <p style="font-size:12px;color:#64748b;margin:8px 0 0;">Sala: ${cls.room} · Turno: ${cls.shift} · ${cls.bimester}</p>
+                        <p style="font-size:12px;color:#0f172a;font-weight:600;margin:6px 0 0;">Data: ${d}/${m}/${y}</p>
                     </div>
                     <table style="width:100%;border-collapse:collapse;">
                         <thead>
-                            <tr style="background:#f3f4f6;border-bottom:2px solid #d1d5db;">
-                                <th style="padding:8px;text-align:left;font-size:11px;">#</th>
-                                <th style="padding:8px;text-align:left;font-size:11px;">Nome do Aluno</th>
-                                <th style="padding:8px;text-align:center;font-size:11px;">Status</th>
+                            <tr style="background:#f8fafc;border-bottom:2px solid #e2e8f0;">
+                                <th style="padding:10px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">#</th>
+                                <th style="padding:10px;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">Nome do Aluno</th>
+                                <th style="padding:10px;text-align:center;font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:#64748b;">Status</th>
                             </tr>
                         </thead>
                         <tbody>${rowsHtml}</tbody>
@@ -1047,10 +1193,7 @@
 
             const exportToCSV = () => {
                 const cls = getActiveClass();
-                if (!cls || cls.students.length === 0) {
-                    showToast('Nenhum aluno para exportar.');
-                    return;
-                }
+                if (!cls || cls.students.length === 0) { showToast('Nenhum aluno para exportar.'); return; }
                 const dates = Object.keys(cls.history).sort();
                 let csv = 'Nome,' + dates.join(',') + '\n';
                 [...cls.students].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')).forEach(s => {
@@ -1090,20 +1233,16 @@
                     ta.value = text.replace(/\*/g, '');
                     document.body.appendChild(ta);
                     ta.select();
-                    try {
-                        document.execCommand('copy');
-                        showToast('Resumo copiado para a área de transferência!', 'success');
-                    } catch (err) {
-                        showToast('Não foi possível copiar.', 'error');
-                    }
+                    try { document.execCommand('copy'); showToast('Resumo copiado!', 'success'); }
+                    catch (err) { showToast('Não foi possível copiar.', 'error'); }
                     document.body.removeChild(ta);
                 }
             };
 
-            // --- Tema Claro/Escuro ---
+            // --- Tema ---
             const initTheme = () => {
-                const darkIcon = `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>`;
-                const lightIcon = `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm-.707 12.122l.707-.707a1 1 0 10-1.414-1.414l-.707.707a1 1 0 001.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z"/></svg>`;
+                const darkIcon = `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"/></svg>`;
+                const lightIcon = `<svg class="w-4 h-4 sm:w-[18px] sm:h-[18px]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" clip-rule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm-.707 12.122l.707-.707a1 1 0 10-1.414-1.414l-.707.707a1 1 0 001.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 100 2h1z"/></svg>`;
                 const saved = localStorage.getItem('theme');
                 const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
                 if (saved === 'dark' || (!saved && sysDark)) document.documentElement.classList.add('dark');
@@ -1120,7 +1259,6 @@
 
             // --- Eventos ---
             const setupEvents = () => {
-                // Login
                 $('#login-form').addEventListener('submit', (e) => {
                     e.preventDefault();
                     const pass = $('#login-password').value;
@@ -1142,7 +1280,6 @@
                     checkAuth();
                 });
 
-                // Cabeçalho editável
                 [
                     { id: '#class-title-header', key: 'name' },
                     { id: '#classRoom', key: 'room' },
@@ -1153,24 +1290,18 @@
                     el.addEventListener('blur', () => {
                         const cls = getActiveClass();
                         const val = el.textContent.trim();
-                        if (cls && val) {
-                            cls[key] = val;
-                            updateClassHeader();
-                            saveState();
-                        }
+                        if (cls && val) { cls[key] = val; updateClassHeader(); saveState(); }
                     });
                     el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); el.blur(); } });
                 });
 
                 $('#class-selector').addEventListener('change', (e) => {
                     state.activeClassId = e.target.value;
-                    saveState(true);
-                    renderAll();
+                    saveState(true); renderAll();
                 });
                 $('#attendanceDate').addEventListener('change', () => { updateDateDisplay(); renderStudents(); });
                 $('#searchStudent').addEventListener('input', renderStudents);
 
-                // Alunos
                 $('#addStudentBtn').addEventListener('click', addStudent);
                 $('#studentName').addEventListener('keydown', e => { if (e.key === 'Enter') addStudent(); });
 
@@ -1186,56 +1317,36 @@
                 $('#studentListTable').addEventListener('click', delegateList);
                 $('#studentListCards').addEventListener('click', delegateList);
 
-                // Edição inline de nome
                 const delegateBlur = (e) => {
                     if (!e.target.classList.contains('edit-name')) return;
                     const id = e.target.closest('[data-id]')?.dataset.id;
                     const student = getActiveClass()?.students.find(s => s.id === id);
                     const val = e.target.textContent.trim();
-                    if (student && val && val !== student.name) {
-                        student.name = val;
-                        saveState();
-                        renderStudents();
-                    } else if (student) {
-                        e.target.textContent = student.name;
-                    }
+                    if (student && val && val !== student.name) { student.name = val; saveState(); renderStudents(); }
+                    else if (student) { e.target.textContent = student.name; }
                 };
                 $('#studentListTable').addEventListener('blur', delegateBlur, true);
                 $('#studentListCards').addEventListener('blur', delegateBlur, true);
 
-                // Ordenação
-                $('#sort-by-name').addEventListener('click', () => {
-                    sortState = { key: 'name', asc: sortState.key === 'name' ? !sortState.asc : true };
-                    renderStudents();
-                });
-                $('#sort-by-status').addEventListener('click', () => {
-                    sortState = { key: 'status', asc: sortState.key === 'status' ? !sortState.asc : true };
-                    renderStudents();
-                });
+                $('#sort-by-name').addEventListener('click', () => { sortState = { key: 'name', asc: sortState.key === 'name' ? !sortState.asc : true }; renderStudents(); });
+                $('#sort-by-status').addEventListener('click', () => { sortState = { key: 'status', asc: sortState.key === 'status' ? !sortState.asc : true }; renderStudents(); });
 
-                // Ações em massa
                 $('#markAllPresentBtn').addEventListener('click', () => {
-                    const cls = getActiveClass();
-                    const d = $('#attendanceDate').value;
+                    const cls = getActiveClass(); const d = $('#attendanceDate').value;
                     if (!cls.history[d]) cls.history[d] = {};
                     cls.students.forEach(s => cls.history[d][s.id] = 'P');
-                    saveState(); renderStudents();
-                    showToast('Todos marcados como Presente!', 'success');
+                    saveState(); renderStudents(); showToast('Todos marcados como Presente!', 'success');
                 });
                 $('#markAbsenteesBtn').addEventListener('click', () => {
-                    const cls = getActiveClass();
-                    const d = $('#attendanceDate').value;
+                    const cls = getActiveClass(); const d = $('#attendanceDate').value;
                     if (!cls.history[d]) cls.history[d] = {};
                     cls.students.forEach(s => { if (!cls.history[d][s.id]) cls.history[d][s.id] = 'F'; });
-                    saveState(); renderStudents();
-                    showToast('Ausentes marcados com Falta.');
+                    saveState(); renderStudents(); showToast('Ausentes marcados com Falta.');
                 });
                 $('#clearAllBtn').addEventListener('click', () => {
-                    const cls = getActiveClass();
-                    const d = $('#attendanceDate').value;
+                    const cls = getActiveClass(); const d = $('#attendanceDate').value;
                     delete cls.history[d];
-                    saveState(); renderStudents();
-                    showToast('Marcações do dia limpas.');
+                    saveState(); renderStudents(); showToast('Marcações do dia limpas.');
                 });
                 $('#deleteAllStudentsBtn').addEventListener('click', () => {
                     const cls = getActiveClass();
@@ -1248,7 +1359,6 @@
                     });
                 });
 
-                // Undo
                 $('#undo-btn').addEventListener('click', () => {
                     if (!undoBuffer) return;
                     const cls = state.classes.find(c => c.id === undoBuffer.classId);
@@ -1264,11 +1374,9 @@
                     }
                     undoBuffer = null;
                     $('#undo-toast').classList.remove('show');
-                    saveState(); renderStudents();
-                    showToast('Ação desfeita!', 'success');
+                    saveState(); renderStudents(); showToast('Ação desfeita!', 'success');
                 });
 
-                // Colar lista
                 $('#pasteListBtn').addEventListener('click', () => openModal('#pasteModal'));
                 $('#confirmPasteButton').addEventListener('click', () => {
                     const cls = getActiveClass();
@@ -1278,8 +1386,7 @@
                     lines.forEach(name => {
                         if (!existing.has(name.toLowerCase())) {
                             cls.students.push({ id: generateUUID(), name });
-                            existing.add(name.toLowerCase());
-                            added++;
+                            existing.add(name.toLowerCase()); added++;
                         }
                     });
                     $('#pasteTextarea').value = '';
@@ -1288,12 +1395,14 @@
                     showToast(`${added} aluno(s) adicionado(s)!`, 'success');
                 });
 
-                // Gerir Turmas
                 const renderClassesModal = () => {
                     $('#classList').innerHTML = state.classes.map(c => `
-                        <div data-cid="${c.id}" class="flex items-center justify-between p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-700/40">
-                            <span class="font-medium text-sm truncate pr-2">${c.name} <span class="text-xs text-slate-400">(${c.students.length} alunos)</span></span>
-                            <button class="del-class-btn text-red-500 hover:text-red-700 text-xs font-semibold px-2 py-1 rounded">Excluir</button>
+                        <div data-cid="${c.id}" class="flex items-center justify-between p-2.5 sm:p-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40">
+                            <div class="min-w-0">
+                                <p class="font-bold text-xs sm:text-sm truncate">${c.name}</p>
+                                <p class="text-[11px] sm:text-xs text-slate-400">${c.students.length} alunos</p>
+                            </div>
+                            <button class="del-class-btn text-rose-500 hover:text-rose-600 text-xs font-bold px-2 sm:px-2.5 py-1 sm:py-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-500/10 transition">Excluir</button>
                         </div>
                     `).join('');
                 };
@@ -1302,32 +1411,23 @@
                     const name = $('#newClassName').value.trim();
                     if (!name) return;
                     const nc = createClassObj(name);
-                    state.classes.push(nc);
-                    state.activeClassId = nc.id;
+                    state.classes.push(nc); state.activeClassId = nc.id;
                     $('#newClassName').value = '';
-                    saveState(true);
-                    renderClassesModal();
-                    renderAll();
+                    saveState(true); renderClassesModal(); renderAll();
                     showToast(`Turma "${name}" criada!`, 'success');
                 });
                 $('#classList').addEventListener('click', (e) => {
                     const btn = e.target.closest('.del-class-btn');
                     if (!btn) return;
-                    if (state.classes.length <= 1) {
-                        showToast('Você precisa manter pelo menos uma turma.', 'error');
-                        return;
-                    }
+                    if (state.classes.length <= 1) { showToast('Você precisa manter pelo menos uma turma.', 'error'); return; }
                     const cid = btn.closest('[data-cid]').dataset.cid;
                     confirmAction('Excluir Turma', 'Todos os alunos e registros desta turma serão apagados.', () => {
                         state.classes = state.classes.filter(c => c.id !== cid);
                         if (state.activeClassId === cid) state.activeClassId = state.classes[0].id;
-                        saveState(true);
-                        renderClassesModal();
-                        renderAll();
+                        saveState(true); renderClassesModal(); renderAll();
                     });
                 });
 
-                // Diário, Relatórios, Gráficos, Exportações
                 $('#diary-btn').addEventListener('click', () => { renderDiary(); openModal('#diaryModal'); });
                 $('#prev-month-btn').addEventListener('click', () => { diaryState.month--; renderDiary(); });
                 $('#next-month-btn').addEventListener('click', () => { diaryState.month++; renderDiary(); });
@@ -1335,16 +1435,14 @@
                     const cell = e.target.closest('.diary-cell');
                     if (!cell) return;
                     const cls = getActiveClass();
-                    const sid = cell.dataset.student;
-                    const date = cell.dataset.date;
+                    const sid = cell.dataset.student, date = cell.dataset.date;
                     const order = ['', 'P', 'F', 'J'];
                     const cur = cls.history[date]?.[sid] || '';
                     const next = order[(order.indexOf(cur) + 1) % order.length];
                     if (!cls.history[date]) cls.history[date] = {};
                     if (next) cls.history[date][sid] = next;
                     else delete cls.history[date][sid];
-                    saveState();
-                    renderDiary();
+                    saveState(); renderDiary();
                     if (date === $('#attendanceDate').value) renderStudents();
                 });
 
@@ -1354,7 +1452,6 @@
                 $('#exportCsvBtn').addEventListener('click', exportToCSV);
                 $('#shareBtn').addEventListener('click', shareAttendance);
 
-                // Importar CSV
                 $('#importCsvBtn').addEventListener('click', () => $('#csvFileInput').click());
                 $('#csvFileInput').addEventListener('change', (e) => {
                     const file = e.target.files[0];
@@ -1369,8 +1466,7 @@
                             const name = line.split(',')[0].replace(/"/g, '').trim();
                             if (name && !existing.has(name.toLowerCase())) {
                                 cls.students.push({ id: generateUUID(), name });
-                                existing.add(name.toLowerCase());
-                                added++;
+                                existing.add(name.toLowerCase()); added++;
                             }
                         });
                         e.target.value = '';
@@ -1380,7 +1476,6 @@
                     reader.readAsText(file);
                 });
 
-                // Definições e Backup JSON
                 $('#settings-btn').addEventListener('click', () => {
                     $('#requireLoginToggle').checked = !!state.requireLogin;
                     openModal('#settingsModal');
@@ -1389,24 +1484,18 @@
                     state.requireLogin = $('#requireLoginToggle').checked;
                     const np = $('#newPassword').value.trim();
                     if (np) {
-                        if (np.length < 4) {
-                            showToast('A senha deve ter pelo menos 4 caracteres.', 'error');
-                            return;
-                        }
+                        if (np.length < 4) { showToast('A senha deve ter pelo menos 4 caracteres.', 'error'); return; }
                         state.password = btoa(np);
                         $('#newPassword').value = '';
                     }
-                    saveState(true);
-                    closeAllModals();
-                    showToast('Definições salvas!', 'success');
+                    saveState(true); closeAllModals(); showToast('Definições salvas!', 'success');
                 });
                 $('#exportDataBtn').addEventListener('click', () => {
                     const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
                     const a = document.createElement('a');
                     a.href = URL.createObjectURL(blob);
                     a.download = `backup_diario_pro_${new Date().toISOString().split('T')[0]}.json`;
-                    a.click();
-                    URL.revokeObjectURL(a.href);
+                    a.click(); URL.revokeObjectURL(a.href);
                     showToast('Backup exportado!', 'success');
                 });
                 $('#importDataInput').addEventListener('change', (e) => {
@@ -1418,39 +1507,31 @@
                             const parsed = JSON.parse(ev.target.result);
                             if (!parsed.classes || !Array.isArray(parsed.classes)) throw new Error('inválido');
                             state = { ...state, ...parsed };
-                            saveState(true);
-                            closeAllModals();
-                            renderAll();
+                            saveState(true); closeAllModals(); renderAll();
                             showToast('Backup restaurado com sucesso!', 'success');
-                        } catch {
-                            showToast('Arquivo de backup inválido.', 'error');
-                        }
+                        } catch { showToast('Arquivo de backup inválido.', 'error'); }
                     };
                     reader.readAsText(file);
                 });
 
-                // Fechar modais
                 $$('.modal-close-btn').forEach(b => b.addEventListener('click', closeAllModals));
                 $$('.modal-backdrop').forEach(m => m.addEventListener('click', e => { if (e.target === m) closeAllModals(); }));
                 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAllModals(); });
 
-                // --- Alternância de Abas (Diário <-> Grade Escolar) ---
                 const setTab = (tab) => {
                     const isAtt = tab === 'attendance';
                     $('#view-attendance').classList.toggle('hidden', !isAtt);
                     $('#view-schedule').classList.toggle('hidden', isAtt);
-                    $('#tab-attendance').className = isAtt
-                        ? 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 shadow-sm transition-all'
-                        : 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-all';
-                    $('#tab-schedule').className = !isAtt
-                        ? 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 text-brand-600 dark:text-brand-400 shadow-sm transition-all'
-                        : 'px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-all';
+                    const activeCls = 'px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white dark:bg-slate-900 text-brand-600 dark:text-brand-400 shadow-sm transition-all';
+                    const inactiveCls = 'px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition-all';
+                    $('#tab-attendance').className = isAtt ? activeCls : inactiveCls;
+                    $('#tab-schedule').className = !isAtt ? activeCls : inactiveCls;
                 };
                 $('#tab-attendance').addEventListener('click', () => setTab('attendance'));
                 $('#tab-schedule').addEventListener('click', () => setTab('schedule'));
             };
 
-            // ==================== MÓDULO: GRADE ESCOLAR INTEGRADA ====================
+            // ==================== MÓDULO: GRADE ESCOLAR ====================
             const SCH_KEY = 'gradeMaster_unified_v1';
             const schDays = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta'];
             const defaultSchedule = [
@@ -1463,15 +1544,8 @@
             let schEditMode = false;
             let schTimeline = [];
 
-            const getSchData = () => {
-                try { return JSON.parse(localStorage.getItem(SCH_KEY)) || {}; }
-                catch { return {}; }
-            };
-            const saveSchField = (k, v) => {
-                const d = getSchData();
-                d[k] = v;
-                localStorage.setItem(SCH_KEY, JSON.stringify(d));
-            };
+            const getSchData = () => { try { return JSON.parse(localStorage.getItem(SCH_KEY)) || {}; } catch { return {}; } };
+            const saveSchField = (k, v) => { const d = getSchData(); d[k] = v; localStorage.setItem(SCH_KEY, JSON.stringify(d)); };
             const addMins = (t, m) => {
                 const [hh, mm] = (t || '19:00').split(':').map(Number);
                 const dt = new Date();
@@ -1507,32 +1581,48 @@
 
                 defaultSchedule.forEach((row, rIdx) => {
                     const t = schTimeline[rIdx];
-                    const lbl = `${t.start} - ${t.end}`;
+                    const lbl = `${t.start} – ${t.end}`;
                     if (row.type === 'break') {
-                        dHtml += `<tr class="bg-accent-400/20 dark:bg-accent-500/15 border-y border-accent-500/30"><td class="p-3 text-center font-mono text-[10px] font-bold text-accent-600 dark:text-accent-400 border-r border-accent-500/20">${lbl}<br>INTERVALO</td><td colspan="5" class="p-3 text-center text-sm font-black uppercase tracking-[0.35em] text-slate-800 dark:text-slate-100">• ${row.content} •</td></tr>`;
+                        dHtml += `<tr data-sch-row="${rIdx}" class="bg-accent-400/20 dark:bg-accent-500/10 border-y border-accent-500/30">
+                            <td class="p-3 text-center font-mono text-[10px] font-black text-accent-700 dark:text-accent-400 border-r border-accent-500/20">${lbl}<br><span class="opacity-70">INTERVALO</span></td>
+                            <td colspan="5" class="p-3 text-center text-sm font-black uppercase tracking-[0.35em] text-slate-800 dark:text-slate-100">• ${row.content} •</td>
+                        </tr>`;
                         mDays.forEach(md => {
-                            md.html += `<div class="bg-accent-400/20 border-l-4 border-accent-500 p-2.5 rounded-r-xl text-center text-xs font-bold text-slate-800 dark:text-slate-100">Intervalo • ${lbl}</div>`;
+                            md.html += `<div data-sch-row="${rIdx}" class="bg-accent-400/20 dark:bg-accent-500/10 border-l-4 border-accent-500 p-2.5 sm:p-3 rounded-r-xl text-center">
+                                <p class="text-[11px] sm:text-xs font-mono font-bold text-accent-700 dark:text-accent-400">${lbl}</p>
+                                <p class="text-xs font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-100 mt-0.5">${row.content}</p>
+                            </div>`;
                         });
                     } else {
-                        let tds = `<td class="p-3 text-center border-r border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/30"><div class="font-mono text-[10px] font-bold">${lbl}</div><div class="text-[8px] font-bold text-slate-400 uppercase">${num}º Horário</div></td>`;
+                        let tds = `<td class="p-3 text-center border-r border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/30">
+                            <div class="font-mono text-[10px] font-extrabold text-slate-700 dark:text-slate-200">${lbl}</div>
+                            <div class="text-[9px] font-black text-slate-400 uppercase tracking-wider mt-0.5">${num}º Horário</div>
+                        </td>`;
                         row.items.forEach((cell, cIdx) => {
-                            const kS = `r${rIdx}c${cIdx}s`;
-                            const kP = `r${rIdx}c${cIdx}p`;
+                            const kS = `r${rIdx}c${cIdx}s`, kP = `r${rIdx}c${cIdx}p`;
                             const vS = saved[kS] !== undefined ? saved[kS] : cell[0];
                             const vP = saved[kP] !== undefined ? saved[kP] : cell[1];
-                            tds += `<td data-sch-cell="r${rIdx}d${cIdx + 1}" class="p-2 border-r last:border-r-0 border-slate-200 dark:border-slate-700 text-center">
-                                <input data-sch-key="${kS}" value="${vS}" ${schEditMode ? '' : 'readonly'} class="sch-edit-field w-full bg-transparent text-center font-extrabold text-xs mb-0.5 rounded focus:outline-none">
-                                <input data-sch-key="${kP}" value="${vP}" ${schEditMode ? '' : 'readonly'} class="sch-edit-field w-full bg-brand-50 dark:bg-brand-600/20 text-brand-700 dark:text-brand-100 text-center font-bold text-[10px] uppercase rounded py-0.5 focus:outline-none">
+                            tds += `<td data-sch-cell="r${rIdx}d${cIdx + 1}" class="p-2 border-r last:border-r-0 border-slate-200 dark:border-slate-800">
+                                <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 p-2 border border-slate-200/60 dark:border-slate-700/50">
+                                    <input data-sch-key="${kS}" value="${vS}" ${schEditMode ? '' : 'readonly'}
+                                           class="sch-input sch-edit-field font-extrabold text-xs text-slate-800 dark:text-slate-100">
+                                    <input data-sch-key="${kP}" value="${vP}" ${schEditMode ? '' : 'readonly'}
+                                           class="sch-input sch-edit-field font-bold text-[10px] uppercase text-brand-600 dark:text-brand-400 mt-0.5">
+                                </div>
                             </td>`;
-                            mDays[cIdx].html += `<div data-sch-card="r${rIdx}d${cIdx + 1}" class="flex items-center gap-3 p-3 bg-slate-50 dark:bg-slate-700/40 rounded-xl border border-slate-200 dark:border-slate-700">
-                                <div class="font-mono text-[10px] font-bold text-slate-500 w-14 text-center border-r border-slate-200 dark:border-slate-600 pr-2 shrink-0">${t.start}<br><span class="opacity-60">${t.end}</span></div>
+                            mDays[cIdx].html += `<div data-sch-row="${rIdx}" class="flex items-center gap-2.5 sm:gap-3 p-2.5 sm:p-3 bg-slate-50 dark:bg-slate-800/40 rounded-xl border border-slate-200/80 dark:border-slate-700/60">
+                                <div class="font-mono text-[11px] sm:text-[10px] font-extrabold text-slate-500 w-12 sm:w-14 text-center border-r border-slate-200 dark:border-slate-700 pr-2 shrink-0">
+                                    ${t.start}<br><span class="opacity-60">${t.end}</span>
+                                </div>
                                 <div class="flex-1 min-w-0">
-                                    <input data-sch-key="${kS}" value="${vS}" ${schEditMode ? '' : 'readonly'} class="sch-edit-field w-full bg-transparent font-extrabold text-sm focus:outline-none">
-                                    <input data-sch-key="${kP}" value="${vP}" ${schEditMode ? '' : 'readonly'} class="sch-edit-field w-full bg-transparent text-brand-600 dark:text-brand-400 font-bold text-[10px] uppercase focus:outline-none">
+                                    <input data-sch-key="${kS}" value="${vS}" ${schEditMode ? '' : 'readonly'}
+                                           class="sch-input sch-edit-field font-extrabold text-sm text-left text-slate-800 dark:text-slate-100">
+                                    <input data-sch-key="${kP}" value="${vP}" ${schEditMode ? '' : 'readonly'}
+                                           class="sch-input sch-edit-field font-bold text-[11px] sm:text-[10px] uppercase text-left text-brand-600 dark:text-brand-400 mt-0.5">
                                 </div>
                             </div>`;
                         });
-                        dHtml += `<tr class="border-b border-slate-200 dark:border-slate-700">${tds}</tr>`;
+                        dHtml += `<tr data-sch-row="${rIdx}" class="border-b border-slate-200 dark:border-slate-800">${tds}</tr>`;
                         num++;
                     }
                 });
@@ -1540,8 +1630,8 @@
                 $('#sch-desktop-body').innerHTML = dHtml;
                 $('#sch-mobile-body').innerHTML = mDays.map(md => `
                     <div>
-                        <h3 class="text-xs font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-2">
-                            <span class="w-2 h-2 rounded-full bg-brand-500"></span>${md.name}
+                        <h3 class="text-xs sm:text-[11px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-2">
+                            <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>${md.name}
                         </h3>
                         <div class="space-y-2">${md.html}</div>
                     </div>
@@ -1583,18 +1673,18 @@
                     $('#sch-progress-pct').textContent = `${pct}%`;
                 }
                 $('#sch-status-dot').className = activeIdx !== -1
-                    ? 'w-2.5 h-2.5 rounded-full bg-green-600 mr-2 animate-pulse'
-                    : 'w-2.5 h-2.5 rounded-full bg-red-600 mr-2';
+                    ? 'w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-500 animate-pulse'
+                    : 'w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-rose-500';
+
+                $$('[data-sch-row]').forEach(el => {
+                    el.classList.toggle('sch-active', parseInt(el.dataset.schRow) === activeIdx);
+                });
             };
 
             $('#sch-edit-btn').addEventListener('click', () => {
                 schEditMode = !schEditMode;
                 $('#sch-edit-btn').textContent = schEditMode ? 'Concluir Edição' : 'Editar Grade';
-                $$('.sch-edit-field').forEach(el => {
-                    el.readOnly = !schEditMode;
-                    el.classList.toggle('ring-1', schEditMode);
-                    el.classList.toggle('ring-brand-500', schEditMode);
-                });
+                $$('.sch-edit-field').forEach(el => { el.readOnly = !schEditMode; });
                 showToast(schEditMode ? 'Edição da grade ativada.' : 'Grade salva automaticamente!', 'success');
             });
             $('#sch-start-input').addEventListener('input', (e) => {
@@ -1604,10 +1694,7 @@
                 }
             });
             $('#sch-pdf-btn').addEventListener('click', () => {
-                if (typeof html2pdf === 'undefined') {
-                    showToast('Biblioteca de PDF indisponível.', 'error');
-                    return;
-                }
+                if (typeof html2pdf === 'undefined') { showToast('Biblioteca de PDF indisponível.', 'error'); return; }
                 html2pdf().from($('#sch-export-area')).set({
                     margin: 0.3,
                     filename: 'grade_escolar.pdf',
